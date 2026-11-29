@@ -90,7 +90,7 @@ function loadEngine() {
   if (__engP) return __engP;
   __engP = new Promise((res, rej) => {
     const s = document.createElement("script");
-    s.src = "/calc/saju-engine.js?v=9f70dcd908";
+    s.src = "/calc/saju-engine.js?v=558eea85cd";
     s.onload = () => res(window["engine-core"]);
     s.onerror = () => { __engP = null; rej(new Error("engine")); };
     document.head.appendChild(s);
