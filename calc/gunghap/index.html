@@ -261,7 +261,8 @@
       <label class="chk"><input type="checkbox" id="aunk" /> 시간을 몰라요</label>
     </div>
     <div class="pcol">
-      <p class="pt">상대</p>
+      <p class="pt" id="bTitle">상대</p>
+      <p class="note celeb-pre" id="celebPre" hidden></p>
       <div class="row"><div class="grow"><label>달력</label><div class="seg cal" role="group" aria-label="달력"><button type="button" class="on" data-g="S" data-for="bcal">양력</button><button type="button" data-g="L" data-for="bcal">음력</button><button type="button" data-g="LL" data-for="bcal">음력 윤달</button></div><input type="hidden" id="bcal" value="S" /></div></div>
       <div class="row">
         <div class="grow"><label for="by">년</label><input id="by" type="number" min="1940" value="1996" /></div>
@@ -434,6 +435,9 @@ var STORE = "https://play.google.com/store/apps/details?id=com.samramanshang.man
 /* 공유 링크로 복원된 값인지 추적 — 수신자는 대개 '상대'나 제3자라서, 폼을 직접 손대지 않았다면
    설치 인계(b_)에 공유자(A)의 생년월일을 실으면 안 된다(수신자 프로필이 남의 생일로 생성됨). */
 var RESTORED = false, USER_EDITED = false;
+/* 연예인 페이지(/m/<id>/)에서 넘어온 경우 상대 이름 — '나와 김희선 궁합'. 생일만 미리 채우고
+   성별은 채우지 않는다(피드의 gender 는 기본값 M 이 섞여 있어 믿을 수 없다). */
+var CELEB_NAME = "";
 var SUB_META = [
   ["bond", "결속력", "#7FBF8F"], ["stability", "안정성", "#a78bfa"],
   ["growth", "성장성", "#D9B978"], ["consumption", "소모도", "#E58A80"]];
@@ -529,7 +533,8 @@ function personQ(pfx, v){
        + (v.unk ? "&"+pfx+"unk=1" : "&"+pfx+"h="+v.h+"&"+pfx+"mi="+v.mi);
 }
 function syncUrl(f){
-  var q = "?kind="+f.kind + personQ("a", f.a) + personQ("b", f.b);
+  var q = "?kind="+f.kind + personQ("a", f.a) + personQ("b", f.b)
+        + (CELEB_NAME ? "&bname=" + encodeURIComponent(CELEB_NAME) : "");
   try { history.replaceState(null, "", location.pathname + q); } catch(e) {}
 }
 function restorePerson(q, pfx){
@@ -540,6 +545,8 @@ function restorePerson(q, pfx){
     document.getElementById(id).value = val;
   };
   if (!q.get(pfx+"y")) return false;
+  var cal = q.get(pfx+"cal");
+  if (cal === "S" || cal === "L" || cal === "LL") document.getElementById(pfx+"cal").value = cal;
   set(pfx+"y", q.get(pfx+"y")); set(pfx+"mo", q.get(pfx+"mo")); set(pfx+"d", q.get(pfx+"d"));
   set(pfx+"g", q.get(pfx+"g"));
   if (q.get(pfx+"unk") === "1"){
@@ -551,9 +558,30 @@ function restorePerson(q, pfx){
 function restoreFromUrl(){
   var q = new URLSearchParams(location.search);
   if (q.get("kind")) document.getElementById("kind").value = q.get("kind");
+  CELEB_NAME = (q.get("bname") || "").replace(/[<>&"']/g, "").trim().slice(0, 24);
+  if (CELEB_NAME) applyCeleb();
   var okA = restorePerson(q, "a"), okB = restorePerson(q, "b");
   if (typeof syncSegs === "function") syncSegs();
   if (okA && okB){ RESTORED = true; run(); }
+}
+function applyCeleb(){
+  document.getElementById("bTitle").textContent = CELEB_NAME;
+  var pre = document.getElementById("celebPre");
+  pre.textContent = CELEB_NAME + "의 공개 생일을 넣어 두었어요. 출생시각은 알려지지 않아 시주는 빼고, 성별은 직접 골라 주세요.";
+  pre.hidden = false;
+  document.getElementById("go").textContent = "나와 " + CELEB_NAME + " 궁합 보기";
+  var capB = document.querySelector("#paB .cap span");
+  if (capB) capB.textContent = CELEB_NAME;
+  STORE = STORE.replace("gunghap_calc", "celeb_gunghap");
+  var cta = document.getElementById("storeCta");
+  if (cta){
+    cta.href = STORE;
+    cta.textContent = "앱에서 나와 잘 맞는 연예인 TOP 보기";
+  }
+  var lead = document.querySelector("#result .cta-lead");
+  if (lead) lead.textContent = CELEB_NAME + " 말고, 나와 가장 잘 맞는 연예인은 누구일까요?";
+  var sub = document.querySelector("#result .cta-sub");
+  if (sub) sub.textContent = "앱은 내 사주로 연예인 수백 명과의 궁합을 한 번에 계산해 잘 맞는 순서대로 보여줘요.";
 }
 /* 설치 후 앱이 '나'의 프로필을 만들도록 A 의 생년월일을 싣는다.
    단, 공유 링크로 복원만 된 상태(수신자)라면 A 는 남의 생일이므로 b_ 를 생략한다(utm 만 유지). */
@@ -655,10 +683,10 @@ function paintPairArt(r){
   box.style.display = "flex";
 }
 function render(r, f){
-  var NA = "나", NB = "상대";
+  var NA = "나", NB = CELEB_NAME || "상대";
   var P = function(t){ return personalize(t, NA, NB); };
 
-  document.getElementById("vkind").textContent =
+  document.getElementById("vkind").textContent = (CELEB_NAME ? "나 × " + CELEB_NAME + " · " : "") +
     r.iljuA.kr + "일주 × " + r.iljuB.kr + "일주 · " + (KIND_KR[f.kind] || "궁합");
   /* 앱 ScoreDisplay 정책: score<10 은 숫자가 '고장'처럼 읽혀 라벨로 대체(게이지 컴팩트 표기) */
   var ringB = document.querySelector("#ring b");
@@ -678,7 +706,7 @@ function render(r, f){
 
   paintPairArt(r);
   drawWongook("wgA", f.a, "나");
-  drawWongook("wgB", f.b, "상대");
+  drawWongook("wgB", f.b, NB);
 
   var subs = document.getElementById("subs"); subs.innerHTML = "";
   SUB_META.forEach(function(m){
