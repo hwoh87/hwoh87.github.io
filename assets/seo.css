@@ -250,6 +250,26 @@ p{margin:0 0 14px}
 .celeb-results{margin:10px 0 0;color:#c9c2d9;font-size:13px}
 .celeb-quicklinks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .celeb-quicklinks a{font-size:12px;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:#d4c6f6}
+/* 허브 '나와 잘 맞는 연예인 찾기'(build_celeb_site CELEB_RANK_*) */
+.celeb-rank{margin:0 0 26px;padding:20px;border:1px solid rgba(167,139,250,.28);border-radius:20px;
+  background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(255,255,255,.025))}
+.celeb-rank h2{margin-top:0}.celeb-rank-sub{font-size:14px;color:#d1c7e1;margin:0 0 14px}
+.celeb-rank .cels{margin:10px 0 14px}
+button.cta.celeb-rank-go{display:block;width:100%;padding:14px 20px;border:0;border-radius:16px;cursor:pointer;
+  background:linear-gradient(180deg,#8b5cf6,#7c3aed);color:#fff;font-weight:800;font-size:15px;
+  box-shadow:0 6px 18px rgba(124,58,237,.45)}
+button.cta.celeb-rank-go:disabled{opacity:.6;cursor:progress}
+.celeb-rank-status{margin:12px 0 0;font-size:13.5px;color:#d9d2e8;min-height:1.4em}
+.celeb-rank-list{list-style:none;margin:12px 0 0;padding:0}
+.celeb-rank-list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.08)}
+.celeb-rank-list .crn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:800;background:rgba(167,139,250,.16);color:#e4d9ff}
+.celeb-rank-list li:nth-child(-n+3) .crn{background:linear-gradient(180deg,#f2d38a,#d9b978);color:#2a2008}
+.celeb-rank-list .crb{flex:1;min-width:0}.celeb-rank-list .crname{font-weight:800;font-size:15px;color:#F4F1FF}
+.celeb-rank-list .celeb-meta{display:block;font-size:12px;color:#bdb9cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.celeb-rank-list .crstars{display:block;font-size:12px;color:#d9b978;letter-spacing:1px}
+.celeb-rank-list .crmore{flex:none;font-size:12.5px;padding:7px 11px;border:1px solid rgba(167,139,250,.35);border-radius:999px;color:#d4c6f6}
+.celeb-rank-app{margin-top:18px}
 .celeb-profile{margin:0 0 26px;padding:20px;border:1px solid rgba(167,139,250,.22);border-radius:20px;
   background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(255,255,255,.025))}
 .celeb-profile h2{margin-top:0}.celeb-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
