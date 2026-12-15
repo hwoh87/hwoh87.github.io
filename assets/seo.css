@@ -176,7 +176,7 @@ p{margin:0 0 14px}
   border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:13px;font-weight:700;white-space:nowrap}
 .atoc a:hover{text-decoration:none;color:#F4F1FF}
 .atoc a[aria-current="true"]{background:#c4b5fd;border-color:#c4b5fd;color:#14121f}
-.atoc ~ h2,.paper-inner h2[id^="s"]{scroll-margin-top:118px}
+.atoc ~ h2,.paper-inner h2[id^="s"],.paper-inner:has(.atoc) h2[id]{scroll-margin-top:118px}
 @media (min-width:800px){.atoc{margin:0 0 22px;border:1px solid rgba(255,255,255,.08);border-radius:999px}}
 .reading-path{display:flex;flex-wrap:wrap;gap:6px 20px;margin:22px 0;padding:17px 20px;
   border:1px solid rgba(167,139,250,.24);border-radius:16px;background:rgba(124,58,237,.08)}
