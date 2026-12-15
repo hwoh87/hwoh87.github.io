@@ -1,7 +1,7 @@
 /* 자동 생성(build_seo_site.py ← scripts/site_nav.py). 손으로 고치지 말 것. */
 /* 전역 헤더 메뉴(scripts/site_nav.py 단일 정의) — .topbar(자료실·계산기·공유)와 .site-head(홈·스토어) 공통 */
 .gnav{display:flex;align-items:center;gap:2px;min-width:0;margin:0}
-:is(.topbar,.site-head) .gnav a{color:rgba(255,255,255,.66);font-size:14px;font-weight:500;white-space:nowrap;
+:is(.topbar,.site-head) .gnav a{color:rgba(255,255,255,.66);font-size:14px;font-weight:500;letter-spacing:normal;white-space:nowrap;
   padding:10px 10px;border-radius:8px;text-decoration:none;line-height:1.2;background:none}
 :is(.topbar,.site-head) .gnav a:hover{color:#F4F1FF;background:rgba(255,255,255,.06);text-decoration:none}
 :is(.topbar,.site-head) .gnav a[aria-current=page]{color:#F4F1FF;background:rgba(167,139,250,.14)}
@@ -15,3 +15,9 @@
   :is(.topbar,.site-head) .gnav a.gn-cta{padding:8px 12px;margin-left:4px}
 }
 @media(max-width:340px){:is(.topbar,.site-head) .gnav a{padding:10px 5px;font-size:12.5px}}
+/* 헤더 틀도 한 벌 — 홈·스토어(.site-head)는 가운데 1024px 틀·68px 높이, 자료실·계산기(.topbar)는 전체 폭이라
+   페이지를 옮길 때 로고·메뉴가 좌우로 튀었다. 둘 다 전체 폭·좌우 18px·같은 로고 크기로 맞춘다. */
+.site-head nav{max-width:none;height:auto;min-height:0;padding:10px 18px;gap:10px}
+.site-head .brand{font-size:15px;font-weight:800;letter-spacing:.02em;gap:7px;padding:0;margin:0;color:#F4F1FF}
+.site-head .gnav{gap:2px}
+@media(max-width:380px){.site-head nav,.topbar{padding:9px 8px}}
