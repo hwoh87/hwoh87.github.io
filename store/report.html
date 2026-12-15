@@ -62,8 +62,8 @@
   <div class="rp-dock">
     <div class="in">
       <p class="hint" id="dockHint">이 리포트는 결제일부터 12개월 동안 열 수 있어요.<br>기간 안에 PDF로 저장해 두세요!</p>
-      <a href="library.html" style="font-size:12px;font-weight:700;color:#6b5c3a;flex-shrink:0">내 리포트</a>
-      <button class="pdf" id="pdfBtn" type="button" data-cta="store-report-pdf">📕 PDF로 소장하기</button>
+      <a href="library.html" class="dock-lib">내 리포트</a>
+      <button class="pdf" id="pdfBtn" type="button" data-cta="store-report-pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span id="pdfLabel">PDF로 소장하기</span></button>
     </div>
   </div>
 </div>
@@ -459,7 +459,7 @@ function renderView(data) {
   $("#gen").classList.toggle("partial", !complete);
   $("#view").style.display = "block";
   $("#pdfBtn").disabled = !complete;
-  $("#pdfBtn").textContent = complete ? "📕 PDF로 소장하기" : "전체 완성 후 PDF 저장";
+  $("#pdfLabel").textContent = complete ? "PDF로 소장하기" : "전체 완성 후 PDF 저장";
   $("#dockHint").innerHTML = complete ? "이 리포트는 결제일부터 12개월 동안 열 수 있어요.<br>기간 안에 PDF로 저장해 두세요!" : `${data.total}장 중 ${data.chapters.length}장 완성 · 읽는 동안 나머지를 작성해요.`;
   document.body.style.background = "#faf5ee";
 
@@ -499,7 +499,7 @@ $("#pdfBtn").addEventListener("click", async () => {
   if (pdfLoading || !StoreReportGeneration.complete(DATA)) return;
   pdfLoading = true;
   const btn = $("#pdfBtn");
-  const orig = btn.textContent;
+  const orig = btn.innerHTML;  // 아이콘까지 되돌리려고 innerHTML 로 보관
   btn.disabled = true; btn.textContent = "책자를 만드는 중… 0%";
   try {
     if (!window.html2canvas) await loadScript("vendor/html2canvas.min.js");
@@ -508,12 +508,12 @@ $("#pdfBtn").addEventListener("click", async () => {
     await window.buildStoreReportPdf(DATA, PROD, READER, CAT, pct => {
       btn.textContent = "책자를 만드는 중… " + pct + "%";
     });
-    toast("PDF가 저장됐어요 📕");
+    toast("PDF가 저장됐어요");
   } catch (e) {
     console.error(e);
     toast("PDF 생성에 실패했어요 — 잠시 후 다시 시도해줘");
   }
-  btn.disabled = false; btn.textContent = orig;
+  btn.disabled = false; btn.innerHTML = orig;
   pdfLoading = false;
 });
 
