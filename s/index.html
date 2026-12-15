@@ -53,6 +53,7 @@
     .logo { font-size: 42px; }
     .center h1 { font-size: 20px; font-weight: 700; margin: 0; color: #F4F1FF; }
     .center p { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.55); margin: 0; max-width: 320px; }
+    .center .center-web { margin-top: 4px; padding: 10px 6px; font-size: 13.5px; font-weight: 700; color: #c4b5fd; text-decoration: none; }
     a.cta {
       display: inline-block; margin-top: 6px; padding: 13px 24px; border-radius: 14px;
       background: linear-gradient(180deg, #a78bfa, #a78bfa, #7c3aed);
@@ -304,6 +305,7 @@
     <h1 id="centerTitle">삼라만상</h1>
     <p id="centerDesc">결과를 불러오는 중이에요…</p>
     <a id="centerCta" class="cta" href="#" style="display:none" data-cta="store-s-center">앱에서 보기</a>
+    <a id="centerWeb" class="center-web" href="/calc/" style="display:none" data-cta="store-s-center-web">앱 없이 웹에서 내 사주 보기 →</a>
   </div>
 
   <script>
@@ -380,6 +382,8 @@
         var a = document.getElementById('centerCta');
         a.setAttribute('href', ctaHref);
         a.style.display = 'inline-block';
+        // 아이폰·PC 에선 '앱에서 보기'(플레이스토어)가 막다른 길 — 웹 계산기로 가는 길을 함께 둔다.
+        document.getElementById('centerWeb').style.display = 'inline-block';
       }
       function hexRgba(hex, a) {
         var n = parseInt(hex.slice(1), 16);
@@ -591,7 +595,10 @@
       var SCHEME = scene ? ('ohhyo://share/' + scene) : null;
       showCenter('삼라만상', scene ? '내 사주로 직접 확인할 수 있어요.<br />잠시 후 자동으로 이동합니다…' : '사주 · 자미두수 · 별자리 통합 분석', STORE);
       function toStore() { location.href = STORE; }
-      if (SCHEME) {
+      // 앱은 안드로이드에만 있다 — 아이폰·PC 를 플레이스토어로 자동으로 넘기면 막다른 길이라 화면에 머물며 두 길(앱·웹)을 보여 준다.
+      if (!/Android/i.test(navigator.userAgent)) {
+        if (scene) document.getElementById('centerDesc').innerHTML = '내 사주로 직접 확인할 수 있어요.';
+      } else if (SCHEME) {
         var timer = setTimeout(toStore, 1500);
         document.addEventListener('visibilitychange', function () {
           if (document.hidden) clearTimeout(timer);

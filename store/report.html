@@ -536,7 +536,14 @@ async function loadReportForView() {
 }
 async function boot() {
   if (bootInFlight) return;
-  if (!rid) { $("#genTitle").textContent = "리포트 주소가 올바르지 않아요"; $("#genLine").textContent = "링크를 다시 확인해줘."; return; }
+  if (!rid) {
+    // 주소에 리포트 번호가 없으면 다시 쓰기는 의미가 없다 — 출구(보관함·복구 링크·홈)만 보여 준다.
+    $("#genTitle").textContent = "리포트 주소가 올바르지 않아요";
+    $("#genLine").textContent = "결제 후 받은 링크 전체가 열렸는지 확인해 주세요. 이 브라우저에서 결제했다면 '내 리포트'에 있어요.";
+    $("#genRetry").hidden = true;
+    $("#genErr").style.display = "block";
+    return;
+  }
   bootInFlight = true;
   try {
     let data = await loadReportForView();

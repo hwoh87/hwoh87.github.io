@@ -1,12 +1,25 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>개인 리포트 복구 · 삼라만상</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../premium.css"><script type="module" src="/sowon/return.js"></script>
+<style>
+.recovery-mark{position:absolute;top:18px;left:18px;display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#f4f1ff}
+.recovery-main .recovery-note{font-size:.88rem;color:#b9b9c6}
+.recovery-main .recovery-button{display:block;width:100%;max-width:360px;margin:22px 0 4px;background:var(--violet);border-color:var(--violet);color:#fff;font-weight:700;min-height:50px}
+.recovery-main [hidden]{display:none!important}
+.recovery-fail{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#19192e}
+.recovery-fail ol{margin:10px 0 0 18px;font-size:.88rem;line-height:1.9;color:#c3c3ce}
+.recovery-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.recovery-main .recovery-actions a{margin:0;text-decoration:none;padding:12px 16px;border-radius:8px;border:1px solid #434359;font-size:.9rem;font-weight:700;color:#ededed;min-height:44px}
+.recovery-main .recovery-actions a.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+</style>
 </head>
-<body><main class="recovery-main"><p class="eyebrow">PRIVATE REPORT</p><h1>개인 리포트 복구</h1><p>이 링크를 가진 사람은 전체 리포트를 열 수 있어요. 본인의 리포트인지 확인한 뒤 보관함에 추가해 주세요.</p><p id="message" role="status">링크를 확인하고 있어요.</p><button id="recover" class="recovery-button" type="button" hidden>내 보관함에 추가하고 열기</button><br><a href="../library.html" rel="noreferrer">내 리포트로 돌아가기</a></main><script src="../store-api.js"></script><script>
+<body><a class="recovery-mark" href="/" aria-label="삼라만상 홈">삼라만상</a><main class="recovery-main"><p class="eyebrow">PRIVATE REPORT</p><h1 id="title">개인 리포트 복구</h1><p id="intro">이 링크를 가진 사람은 전체 리포트를 열 수 있어요. 본인의 리포트인지 확인한 뒤 보관함에 추가해 주세요.</p><p id="message" role="status">링크를 확인하고 있어요.</p><button id="recover" class="recovery-button" type="button" hidden>내 보관함에 추가하고 열기</button><p class="recovery-note" id="note" hidden>추가하면 이 브라우저의 '내 리포트'에서 언제든 다시 열 수 있어요.</p>
+<div class="recovery-fail" id="fail" hidden><strong>이렇게 확인해 보세요</strong><ol><li>링크가 <b>#</b> 뒤까지 잘리지 않고 통째로 복사됐는지</li><li>메신저·메모 앱이 링크 끝을 줄바꿈으로 끊지 않았는지</li><li>그래도 안 되면 '내 리포트'의 복구 칸에 링크 전체를 붙여 넣기</li></ol></div>
+<div class="recovery-actions"><a class="primary" id="libLink" href="../library.html" rel="noreferrer">내 리포트로 가기</a><a href="/" rel="noreferrer">홈으로</a></div></main><script src="../store-api.js"></script><script>
 const recoveryLink = "https://samra.cc/store/recover/" + location.hash;
 const valid = recoveryRid(recoveryLink);
 const message = document.getElementById('message'), button = document.getElementById('recover');
 // Bearer data stays in the fragment, which is never sent in HTTP or telemetry.
-if (valid) { message.textContent='개인 복구 링크가 준비됐어요.'; button.hidden=false; }
-else message.textContent='올바른 개인 복구 링크가 아니에요. 저장한 링크 전체를 다시 확인해 주세요.';
+if (valid) { message.textContent='개인 복구 링크가 준비됐어요.'; button.hidden=false; document.getElementById('note').hidden=false; document.getElementById('libLink').classList.remove('primary'); }
+else { document.getElementById('title').textContent='복구 링크를 열 수 없어요'; document.getElementById('intro').hidden=true; message.textContent='링크 일부가 빠졌거나 형식이 달라요. 리포트는 그대로 있으니 아래를 확인해 주세요.'; document.getElementById('fail').hidden=false; }
 button.addEventListener('click',async () => {button.disabled=true;message.textContent='리포트를 확인하고 있어요.';try {const rid=await importRecoveryLink(recoveryLink);location.replace('../report.html#rid='+encodeURIComponent(rid));}catch(e){message.textContent=storeErrMsg(e);button.disabled=false;}});
 </script></body></html>

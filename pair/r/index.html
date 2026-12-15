@@ -23,6 +23,10 @@
   border-radius:20px;padding:28px 20px;text-align:center}
 .rstate .rt{font-size:17px;font-weight:800;color:#F4F1FF;margin:0 0 6px}
 .rstate .rs{font-size:14px;color:rgba(255,255,255,.62);line-height:1.7;margin:0}
+.rwrap>.rstate{margin-top:24px}
+.rstate .racts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.rstate .racts[hidden]{display:none}
+.rstate .racts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.16);color:#EDEBFA;font-size:14px;font-weight:700;text-decoration:none}
+.rstate .racts a.racts-p{background:#7c3aed;border-color:#7c3aed;color:#fff}
 .spin{width:26px;height:26px;border-radius:50%;margin:0 auto 14px;
   border:3px solid rgba(255,255,255,.12);border-top-color:#a78bfa;animation:sp 900ms linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -57,6 +61,11 @@
   <div class="spin" id="spin"></div>
   <p class="rt" id="stateTitle">리포트를 여는 중이에요</p>
   <p class="rs" id="stateSub">결제 확인에 몇 초 걸릴 수 있어요.</p>
+  <div class="racts" id="stateActs" hidden>
+    <a class="racts-p" id="stateRetry" href="">다시 열기</a>
+    <a href="/store/library.html">내 리포트</a>
+    <a href="/pair/">두 사람 리포트 처음으로</a>
+  </div>
 </div>
 
 <section id="report" style="display:none">
@@ -144,7 +153,15 @@ function showReport(data){
   if (window.__track) window.__track("pay_done");
 }
 
-function fail(title, sub){ setState(title, sub, false); }
+/* 실패 화면이 두 줄로 끝나면 결제한 사람이 갈 곳이 없다 — 다시 열기(일시 오류일 때만)·보관함·처음으로를 함께 둔다. */
+function fail(title, sub, retryable){
+  setState(title, sub, false);
+  document.getElementById("stateActs").hidden = false;
+  var retry = document.getElementById("stateRetry");
+  retry.hidden = !retryable;
+  retry.style.display = retryable ? "" : "none";
+  retry.href = location.href;
+}
 
 function poll(){
   var p = q("p"), t = q("t");
@@ -170,7 +187,7 @@ function poll(){
 
     if (Date.now() - started > GIVE_UP_MS){
       fail("결제 확인이 늦어지고 있어요",
-           "결제가 됐다면 잠시 후 이 링크를 다시 열어 주세요. 링크는 그대로 유효해요.");
+           "결제가 됐다면 잠시 후 이 링크를 다시 열어 주세요. 링크는 그대로 유효해요.", true);
       return;
     }
     setTimeout(poll, POLL_MS);
@@ -180,7 +197,7 @@ function poll(){
       return;
     }
     if (Date.now() - started > GIVE_UP_MS){
-      fail("잠시 연결이 불안정해요", "잠시 후 이 링크를 다시 열어 주세요.");
+      fail("잠시 연결이 불안정해요", "잠시 후 이 링크를 다시 열어 주세요.", true);
       return;
     }
     setTimeout(poll, POLL_MS);

@@ -9,7 +9,13 @@
       const p = Object.prototype.hasOwnProperty.call(PRODUCT_BY_SLUG,x.slug) ? PRODUCT_BY_SLUG[x.slug] : null;
       const date = x.at || x.created_at; const label = date ? new Date(date).toLocaleDateString('ko-KR') : '';
       return `<div class="lib-entry"><a class="lib-card" href="report.html#rid=${encodeURIComponent(x.rid)}">${p?`<img src="${(p.cover || '/store/art/covers/'+p.slug+'.webp')}" alt="" loading="lazy">`:''}<div style="min-width:0"><p class="tt">${escHtml(x.title || p?.title || '사주 리포트')}</p><p class="mt">${escHtml(x.name || '')}${x.name?'님 · ':''}${escHtml(label)}</p><span class="lib-status">${LIBRARY_STATE_LABELS[libraryState(x)]}${x.total>0?` · ${x.completed||0}/${x.total}장`:''}</span></div><span class="go">열기 →</span></a><button type="button" class="lib-copy" data-rid="${escHtml(x.rid)}" aria-label="${escHtml(x.title || '리포트')} 개인 복구 링크 복사">복구 링크 복사</button></div>`;
-    }).join('') : `<div class="lib-empty">${all.length?'조건에 맞는 리포트가 없어요.':'이 브라우저에 저장된 리포트가 없어요.'}<br><a href="/#tests">리포트 둘러보기 →</a></div>`;
+    }).join('') : all.length
+      ? `<div class="lib-empty">조건에 맞는 리포트가 없어요.<br><a href="#" data-reset>검색 조건 지우기</a></div>`
+      : `<div class="lib-empty lib-empty-first"><p class="le-title">이 브라우저에 저장된 리포트가 없어요</p><p class="le-sub">리포트를 주문하면 여기에 쌓이고, 결제일부터 12개월 동안 다시 열 수 있어요.</p><div class="le-actions"><a class="le-primary" href="/#tests">리포트 둘러보기</a><a class="le-secondary" href="#recoveryTitle">다른 기기에서 샀어요</a></div></div>`;
+    // 아무것도 없는데 검색·상태 필터·'상태 다시 확인'이 먼저 보이면 빈 서랍 위에 손잡이만 달린 꼴 — 비었을 땐 숨긴다.
+    const empty = !all.length;
+    for (const id of ['libraryControls','libraryRefresh']) { const el=document.getElementById(id); if (el) el.hidden = empty; }
+    host.querySelector?.('[data-reset]')?.addEventListener('click',event=>{event.preventDefault();search.value='';filter.value='all';render();});
     host.querySelectorAll?.('.lib-copy').forEach(button=>button.addEventListener('click',async()=>{
       const url=recoveryUrl(button.dataset.rid);
       try {await navigator.clipboard.writeText(url);notice.textContent='개인 복구 링크를 복사했어요. 링크 소지자는 전체 리포트를 열 수 있으니 본인만 보관해 주세요.';}
@@ -29,5 +35,5 @@
     try {const rid=await importRecoveryLink(document.getElementById('recoveryInput').value);location.href='report.html#rid='+encodeURIComponent(rid);}
     catch(e){error.textContent=storeErrMsg(e);button.disabled=false;}
   });
-  render(); if(libAll().length)refresh(); else notice.textContent='이 브라우저의 보관함 · 개인 복구 링크로 다른 기기에서도 열 수 있어요.';
+  render(); if(libAll().length)refresh(); else notice.textContent='';
 })();
