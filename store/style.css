@@ -408,6 +408,16 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .pd-toc .note {
   padding: 8px 16px 8px 46px; font-size: 12.5px; color: color-mix(in srgb, var(--c) 80%, #fff); line-height: 1.5;
 }
+/* 반복 장 묶음(product.html chapters) — 접힌 한 줄이 '몇 장이 들어 있는지'를 먼저 말한다. */
+.pd-toc .ch-group { display: grid; gap: 6px; }
+.pd-toc .ch-group > summary { cursor: pointer; list-style: none; border-style: dashed; }
+.pd-toc .ch-group > summary::-webkit-details-marker { display: none; }
+.pd-toc .ch-group > summary em {
+  display: block; margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 700;
+  color: var(--violet-soft);
+}
+.pd-toc .ch-group[open] > summary em { opacity: 0.7; }
+.pd-toc .ch-group-body { display: grid; gap: 6px; padding-left: 14px; border-left: 2px solid var(--line-strong); }
 .pd-toc-tail { margin-top: 14px; font-size: 12.5px; color: rgba(255, 255, 255, 0.5); line-height: 1.6; }
 
 .pd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -514,7 +524,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   display: flex; align-items: center; gap: 12px;
 }
 .sticky-bar .info { flex: 1; min-width: 0; }
-.sticky-bar .l1 { font-size: 11px; color: rgba(255, 255, 255, 0.5); }
+.sticky-bar .l1 { font-size: 11px; color: rgba(255, 255, 255, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sticky-bar .l2 { font-size: 16px; font-weight: 800; }
 .sticky-bar .go {
   flex-shrink: 0; padding: 11px 22px; border-radius: 12px;

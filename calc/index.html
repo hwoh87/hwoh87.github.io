@@ -204,6 +204,18 @@
 .relist .pos{font-size:12px;font-weight:800;color:rgba(255,255,255,.5);flex:none}
 .relist b{color:#F4F1FF}
 .relist a{color:#c4b5fd;font-weight:700}
+/* 결과 바로가기 칩 — 상단바(sticky, 약 50px) 바로 아래에 붙는다. */
+.rjump{position:sticky;top:50px;z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  margin:0 -16px 18px;padding:8px 16px;background:rgba(8,8,13,.9);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.rjump::-webkit-scrollbar{display:none}
+.rjump a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:13px;font-weight:700;white-space:nowrap}
+.rjump a[aria-current="true"]{background:#c4b5fd;border-color:#c4b5fd;color:#14121f}
+#sec-myeongsik,#sec-flow,#sec-years,#sec-read,#sec-sinsal,#sec-rel{scroll-margin-top:118px}
+@media (min-width:760px){.rjump{margin:0 0 18px;border:1px solid rgba(255,255,255,.08);border-radius:999px}}
+/* 소원당 풀이 패널(Shadow DOM, build_reading_panels.py)에도 이 마크업이 그대로 들어간다 — 패널은 자체 스크롤이라 칩을 끈다. */
+:host .rjump{display:none}
 </style>
 <link rel="stylesheet" href="/store/journey.css">
 <script src="/store/reading-summary.js"></script>
@@ -272,6 +284,12 @@
       <a href="#sec-myeongsik">내 명식</a><a href="#sec-read">풀이 근거</a><a href="#sec-flow">대운 흐름</a>
     </nav>
   </section>
+  <!-- 결과가 모바일에서 7,500px 넘게 이어진다 — 읽다가 '대운'이나 '신살'로 바로 가려면 처음까지 되감아야 했다.
+       모빈 레퍼런스(Obvious 리포트의 Contents · Magnific 강의 목차): 긴 개인 리포트는 목차가 따라다닌다.
+       모바일은 상단에 붙는 가로 칩, 지금 읽는 섹션에 불이 들어온다(SECTION_SPY_JS). -->
+  <nav class="rjump" id="rjump" aria-label="결과 바로가기">
+    <a href="#sec-myeongsik">명식</a><a href="#sec-flow">대운</a><a href="#sec-years">세운</a><a href="#sec-read">풀이 근거</a><a href="#sec-sinsal">신살</a><a href="#sec-rel">형충회합</a>
+  </nav>
   <h2 id="sec-myeongsik">내 명식</h2>
   <table class="myeongsik" aria-label="사주 명식">
     <thead><tr><th>구분</th><th>시주</th><th>일주</th><th>월주</th><th>년주</th></tr></thead>
@@ -305,7 +323,7 @@
   <div class="dw-strip" id="dw"></div>
   <p class="note" id="gmLine"></p>
 
-  <h2>해마다의 흐름 <small>세운(歲運)</small></h2>
+  <h2 id="sec-years">해마다의 흐름 <small>세운(歲運)</small></h2>
   <div class="dw-strip" id="sw"></div>
   <p class="note" id="swNote"></p>
 
@@ -324,11 +342,11 @@
   </div>
   <p class="note" id="ohangNote"></p>
 
-  <h2>신살과 귀인</h2>
+  <h2 id="sec-sinsal">신살과 귀인</h2>
   <div class="badge-row" id="sinsal"></div>
   <p class="note">궁위 표기예요 — 계산으로 확인된 것만 싣고, 소문으로 도는 살은 넣지 않아요.</p>
 
-  <h2>글자끼리의 관계 <small>형충회합</small></h2>
+  <h2 id="sec-rel">글자끼리의 관계 <small>형충회합</small></h2>
   <ul class="relist" id="rel"></ul>
   <p class="note" id="samjae"></p>
 
@@ -1314,6 +1332,36 @@ function renderXsellSaju(sinsal){
   }
   renderXsell("xsell", [first, { slug: "three-months" }, { slug: "money-bowl" }], "calc");
 }
+
+/* 결과 바로가기 칩의 현재 위치 표시 — 칩 줄 바로 아래 선을 지난 마지막 섹션에 불을 켠다.
+   칩 줄이 가로로 넘치면 켜진 칩이 보이도록 줄만 옆으로 민다(페이지는 움직이지 않는다). */
+(function(){
+  // 소원당 패널(build_reading_panels.py)은 document·window 를 좁힌 대역으로 이 스크립트를 돌린다 —
+  // 거기엔 getElementById·addEventListener 가 없고 칩도 숨겨져 있으니 아무것도 하지 않는다.
+  if (typeof document.getElementById !== "function" || typeof window.addEventListener !== "function") return;
+  var nav = document.getElementById("rjump");
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
+  var cur = -1, ticking = false;
+  function update(){
+    ticking = false;
+    var line = nav.getBoundingClientRect().bottom + 60, idx = -1;  // 칩 줄 바로 아래 = 지금 읽는 제목 자리
+    secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top <= line) idx = i; });
+    if (idx === cur) return;
+    cur = idx;
+    links.forEach(function(a, i){ if (i === idx) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    if (idx >= 0){
+      var a = links[idx], l = a.offsetLeft - 16, r = a.offsetLeft + a.offsetWidth + 16;
+      if (l < nav.scrollLeft) nav.scrollLeft = l;
+      else if (r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = r - nav.clientWidth;
+    }
+  }
+  window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  // 새로고침·뒤로가기로 스크롤 위치가 복원되면 scroll 이벤트가 안 올 수 있다 — 로드 때 한 번 맞춘다.
+  window.addEventListener("load", update);
+})();
 
 </script>
 </body>

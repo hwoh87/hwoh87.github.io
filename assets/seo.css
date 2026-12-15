@@ -172,6 +172,17 @@ p{margin:0 0 14px}
 
 /* 입문 글과 검색 유입 페이지의 읽기 순서. 장식보다 개념과 다음 행동을 앞에 둔다. */
 :where(h2,h3,section[id]){scroll-margin-top:86px}
+/* 글 차례 칩(article_toc) — 상단바(sticky) 바로 아래 붙는다. 계산기 결과 .rjump 와 같은 모양. */
+.atoc{position:sticky;top:var(--topbar-h,61px);z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  margin:-6px -20px 22px;padding:8px 20px;background:rgba(8,8,13,.9);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.atoc::-webkit-scrollbar{display:none}
+.atoc a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:13px;font-weight:700;white-space:nowrap}
+.atoc a:hover{text-decoration:none;color:#F4F1FF}
+.atoc a[aria-current="true"]{background:#c4b5fd;border-color:#c4b5fd;color:#14121f}
+.atoc ~ h2,.paper-inner h2[id^="s"]{scroll-margin-top:118px}
+@media (min-width:800px){.atoc{margin:0 0 22px;border:1px solid rgba(255,255,255,.08);border-radius:999px}}
 .reading-path{display:flex;flex-wrap:wrap;gap:6px 20px;margin:22px 0;padding:17px 20px;
   border:1px solid rgba(167,139,250,.24);border-radius:16px;background:rgba(124,58,237,.08)}
 .reading-path span,.learn-meta{font-size:12px;font-weight:700;letter-spacing:.04em;color:#c4b5fd}

@@ -293,6 +293,18 @@
 .relist .pos{font-size:12px;font-weight:800;color:rgba(255,255,255,.5);flex:none}
 .relist b{color:#F4F1FF}
 .relist a{color:#c4b5fd;font-weight:700}
+/* 결과 바로가기 칩 — 상단바(sticky, 약 50px) 바로 아래에 붙는다. */
+.rjump{position:sticky;top:50px;z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  margin:0 -16px 18px;padding:8px 16px;background:rgba(8,8,13,.9);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.rjump::-webkit-scrollbar{display:none}
+.rjump a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:13px;font-weight:700;white-space:nowrap}
+.rjump a[aria-current="true"]{background:#c4b5fd;border-color:#c4b5fd;color:#14121f}
+#sec-myeongsik,#sec-flow,#sec-years,#sec-read,#sec-sinsal,#sec-rel{scroll-margin-top:118px}
+@media (min-width:760px){.rjump{margin:0 0 18px;border:1px solid rgba(255,255,255,.08);border-radius:999px}}
+/* 소원당 풀이 패널(Shadow DOM, build_reading_panels.py)에도 이 마크업이 그대로 들어간다 — 패널은 자체 스크롤이라 칩을 끈다. */
+:host .rjump{display:none}
 </style>
 
 </head>
