@@ -405,7 +405,7 @@ const PRODUCTS = [
   {
     slug: "job-change", cat: "flow", badge: "NEW", reader: "hwarin",
     title: "지금 회사, 옮겨도 될까",
-    bullets: "남을 때의 그림 · 옮길 때의 그림 · 움직일 때",
+    bullets: "남을 때의 그림 · 옮길 때의 그림 · 움직일 때의 시기",
     axes: "격국 · 관성·식상 · 대운 세운", chaptersN: 9, basisN: 8, readMin: 16,
     kicker: "시기·선택 · 일의 갈림길",
     headline: "버티기와 떠나기,\n두 길의 지형을 나란히 편다",
