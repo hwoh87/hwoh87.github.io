@@ -1,0 +1,17 @@
+/* 자동 생성(build_seo_site.py ← scripts/site_nav.py). 손으로 고치지 말 것. */
+/* 전역 헤더 메뉴(scripts/site_nav.py 단일 정의) — .topbar(자료실·계산기·공유)와 .site-head(홈·스토어) 공통 */
+.gnav{display:flex;align-items:center;gap:2px;min-width:0;margin:0}
+:is(.topbar,.site-head) .gnav a{color:rgba(255,255,255,.66);font-size:14px;font-weight:500;white-space:nowrap;
+  padding:10px 10px;border-radius:8px;text-decoration:none;line-height:1.2;background:none}
+:is(.topbar,.site-head) .gnav a:hover{color:#F4F1FF;background:rgba(255,255,255,.06);text-decoration:none}
+:is(.topbar,.site-head) .gnav a[aria-current=page]{color:#F4F1FF;background:rgba(167,139,250,.14)}
+:is(.topbar,.site-head) .gnav a.gn-cta{color:#fff;background:#7c3aed;border-radius:999px;padding:9px 16px;
+  font-weight:700;margin-left:6px}
+:is(.topbar,.site-head) .gnav a.gn-cta:hover{background:#6d28d9;color:#fff}
+:is(.topbar,.site-head) .gnav a.gn-cta[aria-current=page]{background:#7c3aed}
+@media(max-width:600px){
+  .gnav .gn-wide{display:none!important}
+  :is(.topbar,.site-head) .gnav a{font-size:13px;padding:10px 7px}
+  :is(.topbar,.site-head) .gnav a.gn-cta{padding:8px 12px;margin-left:4px}
+}
+@media(max-width:340px){:is(.topbar,.site-head) .gnav a{padding:10px 5px;font-size:12.5px}}
