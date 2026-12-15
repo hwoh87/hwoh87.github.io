@@ -10,7 +10,7 @@
 .rp-supplement h2 { margin: 0 0 12px; font-size: 20px; }
 .rp-supplement .rp-supplement-label { margin: 0 0 5px; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
 .rp-supplement .rp-supplement-detail { font-size: 13px; }
-.rp-supplement button { margin-top: 10px; padding: 12px 18px; border-radius: 12px; background: #d5bd8c; color: #252525; font-weight: 700; }
+.rp-supplement button { margin-top: 10px; padding: 12px 18px; border-radius: 12px; background: var(--violet, #7c3aed); color: #fff; font-weight: 700; }
 .rp-supplement button:disabled { opacity: .65; cursor: wait; }
 .rp-supplement [role="status"] { margin-top: 10px; font-size: 13px; }
 @media (max-width: 480px) {
