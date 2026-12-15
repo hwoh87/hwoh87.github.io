@@ -367,3 +367,19 @@
   .interface-shell .wf-root.wf-travelling:not(.wf-expanded) { width:min(198px,calc(100vw - 160px)); }
   body.is-exploring .interface-shell .nearby-card { bottom:calc(218px + env(safe-area-inset-bottom)); }
 }
+/* 사이트 공통 메뉴(scripts/site_nav.py → apply_site_nav.py 가 마커 사이를 채운다) — 소원당 종이 헤더 안, 로고 옆.
+   다른 쪽은 어두운 상단바지만 여기는 달빛 장면 위라 같은 목록을 로고와 같은 달빛색(반투명 판)으로, 무료 계산기만 사이트 공통 보라. */
+.interface-shell .shrine-gnav { display:flex; align-items:center; gap:2px; min-width:0; margin-left:4px; padding:3px; border-radius:8px; background:rgba(13,24,28,.42); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.interface-shell .shrine-gnav a { padding:9px 10px; border-radius:5px; color:rgba(244,241,231,.8); font-size:13px; font-weight:600; line-height:1.2; white-space:nowrap; text-decoration:none; }
+.interface-shell .shrine-gnav a:hover { background:rgba(244,241,231,.1); color:#f4f1e7; }
+.interface-shell .shrine-gnav a[aria-current=page] { background:rgba(244,241,231,.16); color:#f4f1e7; }
+.interface-shell .shrine-gnav a.gn-cta { margin-left:4px; padding:8px 14px; border-radius:999px; background:#7c3aed; color:#fff; font-weight:700; }
+.interface-shell .shrine-gnav a.gn-cta:hover { background:#6d28d9; color:#fff; }
+.interface-shell .shrine-gnav a:focus-visible { outline:2px solid #c4b5fd; outline-offset:2px; }
+@media (max-width:1180px) { .interface-shell .shrine-gnav .gn-wide { display:none; } }
+@media (max-width:760px) {
+  .interface-shell .shrine-gnav { position:absolute; top:0; right:8px; margin:0; padding:2px; }  /* 아래 도구 줄(46px~)과 겹치지 않게 첫 줄 높이 안에 */
+  .interface-shell .shrine-gnav a { padding:7px 7px; font-size:12px; }
+  .interface-shell .shrine-gnav a.gn-cta { padding:6px 11px; margin-left:2px; }
+}
+@media (max-width:360px) { .interface-shell .brand-by { display:none; } .interface-shell .shrine-gnav a { padding:7px 5px; font-size:11.5px; } }
