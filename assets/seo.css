@@ -257,6 +257,9 @@ p{margin:0 0 14px}
 .celeb-results{margin:10px 0 0;color:#c9c2d9;font-size:13px}
 .celeb-quicklinks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .celeb-quicklinks a{font-size:12px;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:#d4c6f6}
+/* 허브 '오늘 생일인 연예인'(build_celeb_site CELEB_TODAY_*) */
+.celeb-today{margin:0 0 22px;padding:18px 20px;border:1px solid rgba(167,139,250,.22);border-radius:20px;background:rgba(167,139,250,.05)}
+.celeb-today h2{margin-top:0}.celeb-today-sub{font-size:14px;color:#d1c7e1;margin:0 0 4px}
 /* 허브 '나와 잘 맞는 연예인 찾기'(build_celeb_site CELEB_RANK_*) */
 .celeb-rank{margin:0 0 26px;padding:20px;border:1px solid rgba(167,139,250,.28);border-radius:20px;
   background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(255,255,255,.025))}

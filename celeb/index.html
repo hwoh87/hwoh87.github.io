@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>연예인 사주·궁합 — 나와 잘 맞는 연예인 찾기 · 1039명 명식 | 삼라만상</title>
-<meta name="description" content="내 생년월일로 연예인과의 사주 궁합을 한 번에 계산해 잘 맞는 순서로 보여줘요. 아이돌·배우·가수 1039명의 공개 프로필과 명식도 모아 보세요." />
+<meta name="description" content="내 생년월일로 연예인과의 사주 궁합을 한 번에 계산해 잘 맞는 순서로 보여줘요. 아이돌·배우·가수 1039명의 공개 프로필과 명식, 오늘 생일인 연예인도 모아 보세요." />
 <link rel="canonical" href="https://samra.cc/celeb/" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="삼라만상" />
 <meta property="og:title" content="연예인 사주·궁합 — 나와 잘 맞는 연예인 찾기 · 1039명 명식 | 삼라만상" />
-<meta property="og:description" content="내 생년월일로 연예인과의 사주 궁합을 한 번에 계산해 잘 맞는 순서로 보여줘요. 아이돌·배우·가수 1039명의 공개 프로필과 명식도 모아 보세요." />
+<meta property="og:description" content="내 생년월일로 연예인과의 사주 궁합을 한 번에 계산해 잘 맞는 순서로 보여줘요. 아이돌·배우·가수 1039명의 공개 프로필과 명식, 오늘 생일인 연예인도 모아 보세요." />
 <meta property="og:url" content="https://samra.cc/celeb/" />
 <meta property="og:image" content="https://samra.cc/og-magazine.png" />
 <meta property="og:image:width" content="1200" />
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/assets/seo.css" />
 <script src="/assets/track.js" defer></script>
 <script type="module" src="/sowon/return.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "연예인 사주·궁합 — 나와 잘 맞는 연예인 찾기 · 1039명 명식 | 삼라만상", "description": "내 생년월일로 연예인과의 사주 궁합을 한 번에 계산해 잘 맞는 순서로 보여줘요. 아이돌·배우·가수 1039명의 공개 프로필과 명식도 모아 보세요.", "inLanguage": "ko", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://samra.cc/celeb/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "연예인 사주·궁합 — 나와 잘 맞는 연예인 찾기 · 1039명 명식 | 삼라만상", "description": "내 생년월일로 연예인과의 사주 궁합을 한 번에 계산해 잘 맞는 순서로 보여줘요. 아이돌·배우·가수 1039명의 공개 프로필과 명식, 오늘 생일인 연예인도 모아 보세요.", "inLanguage": "ko", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://samra.cc/celeb/"}}</script>
 </head>
 <body>
 <header class="topbar">
@@ -74,6 +74,11 @@
 </section>
 <p class="lead">1039명의 공개 프로필과 사주 자료를 모았어요. 명식표로 일간·일주·오행을 확인하고, 전통 명리의 상징을 활동 이야기와 함께 읽어 보세요.</p>
 <p class="note">카드의 그림은 각 일주를 표현한 상징 일러스트이며 인물 사진이 아니에요. 출생시각이 확인되지 않은 경우 시주를 제외하며, 개별 자료 출처와 계산 범위는 상세 페이지에서 안내해요.</p>
+<section id="celeb-today" class="celeb-today" hidden aria-labelledby="celeb-today-h">
+<h2 id="celeb-today-h">오늘 생일인 연예인</h2>
+<p class="celeb-today-sub" id="celeb-today-sub"></p>
+<ul class="linkgrid" id="celeb-today-list"></ul>
+</section>
 <div class="celebbar celeb-discovery" role="search" aria-label="연예인 사주 찾아보기">
   <label class="celeb-search-label" for="cfind">이름·그룹·직업·일주로 찾아보세요</label>
   <div class="celeb-search-row">
@@ -233,6 +238,44 @@
   window.addEventListener("popstate",function(){readUrl();apply(false);});
   readUrl();
   apply(false);
+})();
+</script><script>
+(function(){
+  var box = document.getElementById("celeb-today");
+  if (!box) return;
+  var now = new Date(Date.now() + 9 * 3600 * 1000);  // 한국 시간
+  var y = now.getUTCFullYear(), seen = {}, rows = [];
+  [].forEach.call(document.querySelectorAll("#celeb-list li[data-b]"), function(li){
+    var a = li.querySelector("a"); if (!a) return;
+    var href = a.getAttribute("href"); if (seen[href]) return; seen[href] = 1;
+    var b = li.getAttribute("data-b"), m = +b.slice(5, 7), d = +b.slice(8, 10);
+    var t = Date.UTC(y, m - 1, d), today = Date.UTC(y, now.getUTCMonth(), now.getUTCDate());
+    if (t < today) t = Date.UTC(y + 1, m - 1, d);
+    var gap = Math.round((t - today) / 86400000);
+    if (gap > 7) return;
+    rows.push({gap: gap, m: m, d: d, age: new Date(t).getUTCFullYear() - +b.slice(0, 4),
+               name: li.getAttribute("data-n"), ilju: li.getAttribute("data-i"), href: href,
+               p: +(li.getAttribute("data-p") || 0)});
+  });
+  if (!rows.length) return;
+  var todays = rows.filter(function(r){ return r.gap === 0; });
+  var list = todays.length ? todays : rows;
+  list.sort(function(a, b){ return a.gap - b.gap || b.p - a.p; });
+  list = list.slice(0, 12);
+  var M = now.getUTCMonth() + 1, D = now.getUTCDate();
+  if (!todays.length) document.getElementById("celeb-today-h").textContent = "이번 주 생일인 연예인";
+  document.getElementById("celeb-today-sub").textContent = todays.length
+    ? M + "월 " + D + "일 생일을 맞은 연예인의 사주예요. 생일 축하해요!"
+    : "오늘(" + M + "월 " + D + "일) 생일인 연예인은 없어요 — 일주일 안에 생일을 맞는 연예인이에요.";
+  var ul = document.getElementById("celeb-today-list");
+  list.forEach(function(r){
+    var li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span");
+    a.href = r.href; a.textContent = r.name;
+    s.className = "sub";
+    s.textContent = (r.gap === 0 ? "오늘 " : r.m + "월 " + r.d + "일 · ") + "만 " + r.age + "세" + (r.ilju ? " · " + r.ilju : "");
+    a.appendChild(s); li.appendChild(a); ul.appendChild(li);
+  });
+  box.hidden = false;
 })();
 </script><script>
 (function(){
