@@ -124,9 +124,9 @@
           </div>
         </div>
         <div class="sj-row">
-          <div class="sj-unit"><input class="sj-input" id="sjY" type="number" inputmode="numeric" placeholder="1995"><span>연도</span></div>
-          <div class="sj-unit"><input class="sj-input" id="sjMo" type="number" inputmode="numeric" placeholder="1~12"><span>월</span></div>
-          <div class="sj-unit"><input class="sj-input" id="sjD" type="number" inputmode="numeric" placeholder="1~31"><span>일</span></div>
+          <div class="sj-unit"><input class="sj-input" id="sjY" type="number" inputmode="numeric" placeholder="1995" aria-label="태어난 연도"><span>연도</span></div>
+          <div class="sj-unit"><input class="sj-input" id="sjMo" type="number" inputmode="numeric" placeholder="1~12" aria-label="태어난 월"><span>월</span></div>
+          <div class="sj-unit"><input class="sj-input" id="sjD" type="number" inputmode="numeric" placeholder="1~31" aria-label="태어난 일"><span>일</span></div>
         </div>
         <select class="sj-select" id="sjH" aria-label="태어난 시간">
           <option value="-1">태어난 시 모름</option>
@@ -259,7 +259,7 @@ function loadEngine() {
   if (__engP) return __engP;
   __engP = new Promise((res, rej) => {
     const s = document.createElement("script");
-    s.src = "/calc/saju-engine.js";
+    s.src = "/calc/saju-engine.js?v=584f564c3c";
     s.onload = () => res(window["engine-core"]);
     s.onerror = () => { __engP = null; rej(new Error("engine")); };
     document.head.appendChild(s);
