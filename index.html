@@ -99,7 +99,7 @@
     <div class="wrap">
       <div class="section-head fade-up" style="margin-top:0">
         <p class="eyebrow">삼라만상의 술사</p>
-        <h2>네 팔자, 누가 읽어줄까</h2>
+        <h2>어떤 술사가 읽어드릴까요</h2>
       </div>
     </div>
     <div class="readers-rail" id="readersRail"></div>
@@ -110,9 +110,9 @@
        클래스는 hub- 접두사 — .lib-* 는 보관함(library.html)이 이미 쓰고 있다. -->
   <section class="wrap shop-free"><div class="section-head"><p class="eyebrow">A FREE FIRST PAGE</p><h2>내 명식부터 살펴보고 싶다면</h2></div>    <div class="lead-side" id="free">
     <div class="teaser-head fade-up">
-      <div class="pill">🌙 생일만 넣으면 끝</div>
-      <h2>내 사주부터,<br><span class="hl">무료로 읽어봐</span></h2>
-      <p>생년월일을 넣으면 기본 풀이를 바로 볼 수 있어. 이름은 선택이고, 태어난 시간은 몰라도 괜찮아.</p>
+      <div class="pill">🌙 생일만 넣으면 돼요</div>
+      <h2>생년월일만으로,<br><span class="hl">무료로 읽어보세요</span></h2>
+      <p>생년월일을 넣으면 기본 풀이를 바로 볼 수 있어요. 이름은 선택이고, 태어난 시간은 몰라도 괜찮아요.</p>
     </div>
     <div class="teaser-box">
       <form class="sj-form" id="sjForm" onsubmit="return false">
@@ -193,7 +193,7 @@
     </a>
     <div class="section-head fade-up">
       <p class="eyebrow">무료</p>
-      <h2>사기 전에, 먼저 봐도 돼</h2>
+      <h2>사기 전에, 먼저 보셔도 돼요</h2>
       <p class="hub-lead">앱과 <b>같은 엔진</b>으로 브라우저에서 바로 계산해요. 생년월일은 서버로 보내지 않아요.</p>
     </div>
 
@@ -207,7 +207,7 @@
 
     <div class="section-head fade-up" style="margin-top:44px">
       <p class="eyebrow">자료실</p>
-      <h2>읽을거리도 전부 무료야</h2>
+      <h2>읽을거리도 전부 무료예요</h2>
       <p class="hub-lead">앱이 쓰는 풀이 데이터를 그대로 공개해 뒀어요 — 설치하지 않아도 읽을 수 있어요.</p>
     </div>
 
@@ -319,11 +319,11 @@ document.getElementById("sjGo").addEventListener("click", () => {
   const y = +$("#sjY").value, mo = +$("#sjMo").value, d = +$("#sjD").value;
   const hv = +$("#sjH").value;
   const maxY = new Date().getFullYear();
-  if (!y || !mo || !d) { sjErr("생년월일을 채워줘 🌙"); return; }
-  if (y < 1940 || y > maxY) { sjErr("연도는 1940~" + maxY + "년 사이로 넣어줘"); return; }
+  if (!y || !mo || !d) { sjErr("생년월일을 채워 주세요 🌙"); return; }
+  if (y < 1940 || y > maxY) { sjErr("연도는 1940~" + maxY + "년 사이로 넣어 주세요"); return; }
   const date = new Date(y, mo - 1, d);
   if (![y, mo, d].every(Number.isInteger) || date.getFullYear() !== y || date.getMonth() !== mo - 1 || date.getDate() !== d) {
-    sjErr("실제로 있는 날짜를 넣어줘. 예: 2월 30일은 계산할 수 없어."); return;
+    sjErr("실제로 있는 날짜를 넣어 주세요. 예: 2월 30일은 계산할 수 없어요."); return;
   }
   sjErr("");
   window.__track?.("cta", "free-reading-start");
@@ -338,7 +338,7 @@ document.getElementById("sjGo").addEventListener("click", () => {
     try {
       r = JSON.parse(SajuCalc().calculate(y, mo, d, h, mi, gender, false, 126.978));
       try { t = JSON.parse(SajuCalc().interpret(y, mo, d, h, mi, gender, false, 126.978)); } catch (e) { t = {}; }
-    } catch (e) { sjErr("계산 중 오류가 났어요. 날짜를 확인해줘"); return; }
+    } catch (e) { sjErr("계산 중 오류가 났어요. 날짜를 확인해 주세요"); return; }
 
     $("#sjPillars").innerHTML = PILLAR_LABELS.map(([key, lb]) => {
       const p = r.pillars[key];
@@ -364,7 +364,7 @@ document.getElementById("sjGo").addEventListener("click", () => {
     } else { artBox.style.display = "none"; }
 
     const name = $("#sjName").value.trim();
-    $("#sjIlju").innerHTML = `${name ? esc(name) + ", " : ""}네 일주는 <b>${esc(r.iljuKr)}일주(${esc(r.pillars.day.ganzi)})</b> — 이 여덟 글자가 모든 해석의 뼈대야.`;
+    $("#sjIlju").innerHTML = `${name ? esc(name) + "님의 " : "내 "}일주는 <b>${esc(r.iljuKr)}일주(${esc(r.pillars.day.ganzi)})</b> — 이 여덟 글자가 모든 해석의 뼈대예요.`;
 
     const gg = t.geokguk || {};
     $("#sjGg").textContent = gg.hangul || "격국 판별 보류";
@@ -388,7 +388,7 @@ document.getElementById("sjGo").addEventListener("click", () => {
     $("#sjSummaryTitle").textContent = (name ? name + "님의 " : "나의 ") + r.iljuKr + "일주";
     $("#sjSummary").textContent = SamraReading.describe(st);
     $("#sjConditions").textContent = "양력 · 한국 표준시 · 태양시 보정 안 함. " +
-      (hv < 0 ? "출생시간 미상: 시주는 표시하지 않으며 시간에 따른 풀이에는 한계가 있어." : "선택한 시간대의 대표 시각으로 계산했어. 정확한 시각·출생지는 전체 계산기에서 조정할 수 있어.");
+      (hv < 0 ? "출생시간 미상: 시주는 표시하지 않으며 시간에 따른 풀이에는 한계가 있어요." : "선택한 시간대의 대표 시각으로 계산했어요. 정확한 시각·출생지는 전체 계산기에서 조정할 수 있어요.");
     const query = new URLSearchParams({y: String(y), mo: String(mo), d: String(d), g: gender});
     if (hv < 0) query.set("unk", "1");
     else { query.set("h", String(h)); query.set("mi", String(mi)); }
@@ -399,7 +399,7 @@ document.getElementById("sjGo").addEventListener("click", () => {
     box.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
   }, () => {
     btn.disabled = false; btn.textContent = label;
-    sjErr("계산 엔진을 불러오지 못했어요. 다시 보기 버튼을 눌러줘");
+    sjErr("계산 엔진을 불러오지 못했어요. 다시 보기 버튼을 눌러 주세요");
   });
 });
 
