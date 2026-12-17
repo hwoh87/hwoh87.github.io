@@ -83,7 +83,11 @@
     var own = /^(samra\.cc|www\.samra\.cc|hwoh87\.github\.io)$/.test(host);
     var payment = /(^|\.)tosspayments\.com$/.test(host);
     var tagged = chan();
-    var source = tagged || (/^(.*\.)?naver\.com$/.test(host) ? "naver:organic" :
+    // utm 없는 인스타 유입(프로필 링크·릴스 링크 스티커 등): 인앱 브라우저 UA 의 "Instagram" 토큰이나
+    // instagram.com 레퍼러로만 판정한다. 개인 식별 정보는 읽지 않는다.
+    var insta = !tagged && (/\bInstagram\b/.test(navigator.userAgent || "") ? "instagram:inapp" :
+      /(^|\.)instagram\.com$/.test(host) ? "instagram:referral" : null);
+    var source = tagged || insta || (/^(.*\.)?naver\.com$/.test(host) ? "naver:organic" :
       /^(www\.)?google\.[a-z.]+$/.test(host) ? "google:organic" :
       host && !own && !payment ? "referral" : "direct");
     var now = Date.now();
@@ -108,6 +112,21 @@
   document.addEventListener("click", function (ev) {
     var el = ev.target && ev.target.closest && ev.target.closest("[data-cta]");
     if (el) send("cta", el.getAttribute("data-cta"));
+  }, true);
+
+  // Play 링크 referrer 에 실제 유입 출처를 싣는다(유튜브·인스타 등 utm 으로 들어온 탭만).
+  // 검색·직접·외부 참조 유입은 페이지에 박힌 기존 seo 값을 그대로 둔다. utm_campaign(=어느 버튼인지)은 유지.
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest &&
+      ev.target.closest('a[href*="play.google.com/store/apps/details"]');
+    if (!a || !ATTR || !/^[a-z0-9_:-]{1,49}$/.test(ATTR.source || "")) return;
+    if (/^(direct|referral|naver:organic|google:organic)$/.test(ATTR.source)) return;
+    // referrer 를 파싱·재조립하지 않고 두 값만 문자열로 바꾼다 — 계산기 인계 payload(&b_…)에
+    // '=' 가 붙으면 앱 쪽 인계가 깨진다. 값은 chan() 이 [a-z0-9_-] 로 이미 깎아 둠.
+    var parts = ATTR.source.split(":");
+    a.href = a.href
+      .replace(/(utm_source%3D)[a-z0-9_-]*/i, "$1" + parts[0])
+      .replace(/(utm_medium%3D)[a-z0-9_-]*/i, "$1" + (parts[1] || "web"));
   }, true);
 
   window.__track = send;
