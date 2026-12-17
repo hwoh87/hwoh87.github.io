@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>사주 분석 · 삼라만상</title>
 <meta name="description" content="명리 술사가 만세력 엔진의 진짜 계산 위에서 사주를 깊이 있게 풀어주는 AI 사주 분석.">
+<!-- 공유 미리보기 기본값 — 카카오톡·페이스북 등 미리보기 수집기는 JS 를 돌리지 않아, 이 태그가 없으면
+     상품 링크를 보내도 그림 없는 빈 카드가 뜬다. 상품별 문구는 아래 스크립트가 브라우저에서만 덮어쓴다. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="삼라만상">
+<meta property="og:title" content="사주 분석 리포트 · 삼라만상">
+<meta property="og:description" content="명리 술사가 만세력 엔진의 진짜 계산 위에서 사주를 깊이 있게 풀어주는 AI 사주 분석.">
+<meta property="og:image" content="https://samra.cc/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -99,6 +109,9 @@ const c = CATS[p.cat];
 const r = READERS[p.reader];
 document.title = `${p.title} - ${c.label} 사주 분석 · 삼라만상`;
 document.querySelector('meta[name="description"]').content = `${p.title}. ${p.bullets} · ${p.chaptersN}장 AI 사주 리포트 · 삼라만상.`;
+for (const [k, v] of [["og:title", document.title], ["og:description", document.querySelector('meta[name="description"]').content]]) {
+  const m = document.querySelector(`meta[property="${k}"]`); if (m) m.content = v;
+}
 const canonical = document.createElement('link');
 canonical.rel = 'canonical';
 canonical.href = `https://samra.cc/store/product.html?id=${encodeURIComponent(p.slug)}`;
