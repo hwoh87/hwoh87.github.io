@@ -705,7 +705,7 @@ body.report-page { background: #08070c; }
 .rp-sechead {
   display: flex; align-items: baseline; gap: 10px; margin: 38px 0 14px;
 }
-.rp-sechead small { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: #7c5fd3; }
+.rp-sechead small { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: #7557d1; }
 .rp-sechead b { font-size: 18px; font-weight: 800; color: #241c3f; }
 .rp-ch { margin-top: 34px; }
 .rp-ch-head { display: flex; align-items: baseline; gap: 10px; }
@@ -744,7 +744,7 @@ body.report-page { background: #08070c; }
 }
 .rp-reader img { width: 62px; height: 62px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
 .rp-reader .nm { font-size: 15px; font-weight: 800; color: #241c3f; }
-.rp-reader .role { font-size: 11.5px; color: #7c5fd3; margin: 1px 0 6px; }
+.rp-reader .role { font-size: 11.5px; color: #7557d1; margin: 1px 0 6px; }
 .rp-reader p { font-size: 12.5px; color: #6d6659; line-height: 1.6; }
 .rp-meta { margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(51, 48, 43, 0.12); font-size: 12px; color: #8d8578; line-height: 1.7; }
 .rp-ask {
@@ -812,16 +812,21 @@ body.report-page { background: #08070c; }
 /* ══ 분석지(SHEET) — 뷰어·PDF 공용 ═══════════════ */
 .sheet { display: grid; gap: 12px; }
 .sh-card { background: #fff; border: 1px solid #e8e0d0; border-radius: 16px; padding: 16px; }
-.sh-t { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #7c5fd3; margin-bottom: 12px; }
+.sh-t { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #7557d1; margin-bottom: 12px; }
 /* ── 종이 지면 잉크 하한 (2026-09-09) ──────────────────────
    유료 리포트 뷰어와 PDF 책자가 같은 잉크를 쓴다. 대비를 재 보니 지장간이 8px·2.29:1,
    12운성·기둥 라벨·대운 나이가 3.15:1 이었다 — 돈 주고 받은 지면에서 안 읽히는 값이다.
    종이(#fdfaf3)·흰 카드(#fff) 양쪽에서 AA 를 넘도록 잉크를 내렸다:
      #a89e8c(2.5) → #7a7264(4.6)   가장 흐린 보조
      #8d8578(3.5) → #6f6759(5.4)   라벨·수치
+   (2026-12-18) 종이 #faf5ee·기둥 칸 #f7f3ea 에서 다시 재니 덜 미달이 남아 있었다:
+     #7a7264(4.3) → #746d5f(4.6)   가장 흐린 보조
+     #7c5fd3(4.3) → #7557d1(4.7)   보라 소제목 글자(점·배경 색은 그대로)
+     #5c8a6e(3.6) → #4f765e(4.6)   약길
+     #a8794a(3.5) → #8d663e(4.6)   약흉
    9px 미만이던 지장간은 크기도 함께 올렸다(작을수록 대비 여유가 더 필요하다).
    인쇄에도 유리한 방향이라 PDF 쪽 별도 조정은 없다. */
-.sh-t small { font-weight: 600; letter-spacing: 0; color: #7a7264; margin-left: 6px; }
+.sh-t small { font-weight: 600; letter-spacing: 0; color: #746d5f; margin-left: 6px; }
 .sh-pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .sh-pgrid.three { grid-template-columns: repeat(3, 1fr); }
 .sh-p { text-align: center; padding: 10px 4px 9px; border-radius: 12px; background: #f7f3ea; border: 1px solid #e5dcc8; }
@@ -867,8 +872,8 @@ body.report-page { background: #08070c; }
 .sh-mo .m { font-size: 10px; font-weight: 700; color: #55503f; }
 .sh-mo .gz { font-family: "Noto Serif KR", serif; font-size: 12px; color: #241c3f; margin-top: 1px; }
 .sh-mo .tn { margin-top: 3px; font-size: 9px; font-weight: 700; }
-.tn-길 { color: #3f7154; } .tn-약길 { color: #5c8a6e; } .tn-중립 { color: #6f6759; }
-.tn-약흉 { color: #a8794a; } .tn-흉 { color: #9c5d58; }
+.tn-길 { color: #3f7154; } .tn-약길 { color: #4f765e; } .tn-중립 { color: #6f6759; }
+.tn-약흉 { color: #8d663e; } .tn-흉 { color: #9c5d58; }
 .sh-score { display: flex; gap: 16px; align-items: center; }
 .sh-ring {
   width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0; position: relative;
@@ -913,7 +918,7 @@ body.report-page { background: #08070c; }
   font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 600;
   font-size: 24px; color: #241c3f; letter-spacing: -0.01em;
 }
-.pdf-h1 small { display: block; font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: #7c5fd3; margin-bottom: 10px; }
+.pdf-h1 small { display: block; font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: #7557d1; margin-bottom: 10px; }
 .pdf-rule { height: 1px; background: linear-gradient(90deg, #c9a85b, rgba(201, 168, 91, 0.1)); margin: 16px 0 22px; }
 .pdfpage .sheet { gap: 10px; }
 .pdfpage .sh-card { border-radius: 14px; box-shadow: none; }
