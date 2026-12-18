@@ -24,7 +24,8 @@
 <meta property="og:site_name" content="삼라만상">
 <meta property="og:url" content="https://samra.cc/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "삼라만상", "url": "https://samra.cc/", "inLanguage": "ko"}</script>
+<!-- 검색 결과에 사이트 이름과 로고가 붙도록 홈에 WebSite + Organization 을 함께 둔다(2026-12-18). -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://samra.cc/#website", "name": "삼라만상", "url": "https://samra.cc/", "inLanguage": "ko", "publisher": {"@id": "https://samra.cc/#organization"}}, {"@type": "Organization", "@id": "https://samra.cc/#organization", "name": "삼라만상", "url": "https://samra.cc/", "logo": {"@type": "ImageObject", "url": "https://samra.cc/icon-512.png", "width": 512, "height": 512}}]}</script>
 <script src="/assets/track.js" defer></script>
 <script src="/assets/art/ilju-index.js" defer></script>
 <script src="/store/birth-field.js" defer></script>
