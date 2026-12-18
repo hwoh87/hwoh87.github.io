@@ -88,7 +88,8 @@ const READERS = {
                spec: "뭉클한 정 · 걱정 잔소리 · 무조건 내 편" },
 };
 
-// 상품 15종.
+// 기본 상품 15종(아래 PRODUCTS). 2027 시즌 4종·그랜드 리포트는 뒤에서 unshift 로 붙는다.
+// 상품 수는 판매 종료일에 따라 바뀌므로 화면 문구에 숫자를 박지 말고 storeAvailable() 로 센다.
 // axes: 이 상품이 실제로 짚는 명리 축(상세 소개용). chapters: 리포트 목차. notes: {장번호: 술사 코멘트}.
 const PRODUCTS = [
   {
