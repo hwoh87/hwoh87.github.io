@@ -163,7 +163,7 @@ function petForm() {
       <input class="sj-input" id="petSpecies" aria-label="반려동물 종류" type="text" maxlength="12" placeholder="강아지 / 고양이 …" style="flex:1">
     </div>
     <div class="sj-unit"><input class="sj-input" id="petYear" aria-label="반려동물이 태어난 해" type="number" inputmode="numeric" placeholder="2019"><span>태어난 해</span></div>
-    <p class="ck-hint">정확한 해를 모르면 추정 나이로 계산한 연도를 넣어줘 — 띠(년주) 기준으로 읽는 리딩이야.</p>
+    <p class="ck-hint">정확한 해를 모르면 추정 나이로 계산한 연도를 넣어 주세요. 띠(년주) 기준으로 읽는 리딩이에요.</p>
   </form></div>`;
 }
 
@@ -265,7 +265,7 @@ document.getElementById("ck").innerHTML = `
   </div>
 
   ${personForm("me", "나의 정보", "리포트의 주인공", "이름 (리포트에 불릴 이름)")}
-  ${inputType === "pair" ? personForm("pt", "그 사람의 정보", "생년월일이 꼭 필요해", "그 사람 이름·별칭 (선택)") : ""}
+  ${inputType === "pair" ? personForm("pt", "그 사람의 정보", "생년월일이 꼭 필요해요", "그 사람 이름·별칭 (선택)") : ""}
   ${inputType === "pet" ? petForm() : ""}
   ${extraForm()}
 
@@ -388,12 +388,12 @@ function readPerson(prefix, label, nameRequired) {
   const y = +$("#" + prefix + "Y").value, mo = +$("#" + prefix + "Mo").value, d = +$("#" + prefix + "D").value;
   const hv = +$("#" + prefix + "H").value;
   if (!y || !mo || !d) throw new Error(label + " 생년월일을 채워줘 🌙");
-  if (y < 1900 || y > new Date().getFullYear() || mo < 1 || mo > 12 || d < 1 || d > 31) throw new Error(label + " 생년월일을 다시 확인해줘");
+  if (y < 1900 || y > new Date().getFullYear() || mo < 1 || mo > 12 || d < 1 || d > 31) throw new Error(label + " 생년월일을 다시 확인해 주세요");
   const actual = new Date(y, mo - 1, d);
   if (![y, mo, d].every(Number.isInteger) || actual.getFullYear() !== y || actual.getMonth() !== mo - 1 || actual.getDate() !== d)
-    throw new Error(label + " 생년월일이 실제로 있는 날짜인지 확인해줘");
+    throw new Error(label + " 생년월일이 실제로 있는 날짜인지 확인해 주세요");
   const name = $("#" + prefix + "Name").value.trim();
-  if (nameRequired && !name) throw new Error("리포트에 불릴 이름을 넣어줘");
+  if (nameRequired && !name) throw new Error("리포트에 불릴 이름을 넣어 주세요");
   const minute = document.getElementById(prefix+'Mi');
   const mi = minute ? Number(minute.value) : hv < 0 ? 0 : 30;
   if ((p.slug === 'grand-report' && hv < 0) || (minute && (minute.value.trim() === '' || !Number.isInteger(mi) || mi < 0 || mi > 59))) throw new Error('그랜드 리포트는 태어난 시와 분을 확인해 주세요.');
@@ -482,7 +482,7 @@ $("#go").addEventListener("click", async () => {
   const label = btn.textContent;
   let me, partner = null, pet = null, extra = null;
   try {
-    if (!$("#agree").checked) throw new Error("안내 사항에 동의해줘 — 체크박스를 눌러줘");
+    if (!$("#agree").checked) throw new Error("안내 사항에 동의해 주세요. 체크박스를 눌러 주세요");
     me = readPerson("me", "나의", true);
     // 앱 인계면 상대·아이·추가 입력은 받지 않는다(감춰 뒀고, 앱 주문서가 한 번 더 받는다).
     if (inputType === "pair" && PAY_MODE !== "app") partner = readPerson("pt", "그 사람의", false);
@@ -559,9 +559,9 @@ $("#go").addEventListener("click", async () => {
     btn.textContent = label;
     refreshReady();
     err(e.code ? storeErrMsg(e)
-      : e.message === "engine" ? "계산 엔진을 불러오지 못했어요. 새로고침해줘"
-      : e.message === "pgsdk" ? "결제창을 불러오지 못했어요. 네트워크를 확인하고 다시 시도해줘"
-      : (e.message || "잠시 후 다시 시도해줘"));
+      : e.message === "engine" ? "계산 엔진을 불러오지 못했어요. 새로고침해 주세요"
+      : e.message === "pgsdk" ? "결제창을 불러오지 못했어요. 네트워크를 확인하고 다시 시도해 주세요"
+      : (e.message || "잠시 후 다시 시도해 주세요"));
   }
 });
 

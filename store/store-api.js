@@ -39,21 +39,21 @@ const STORE_ERR_KR = {
   generation_in_progress: "다른 창에서 이어 쓰는 중이에요. 잠시 후 다시 확인해 주세요.",
   fixed_period_context_required: "기간별 계산 근거를 복구하지 못했어요. 주문번호로 문의해 주세요.",
   minor_blocked: "이 분석은 만 19세 이상만 신청할 수 있어요.",
-  rate_limited: "요청이 너무 잦았어요. 잠시 후 다시 시도해줘.",
-  bad_inputs: "입력값을 다시 확인해줘 — 생년월일이 올바른지 봐줘.",
-  generation_failed: "술사가 붓을 놓쳤어… 다시 시도하면 이어서 써줄게.",
-  payment_required: "결제가 확인되지 않은 주문이야.",
-  amount_mismatch: "결제 금액이 주문 금액과 달라요. 결제하지 않았다면 그대로 두고 문의해줘.",
-  toss_lookup_failed: "결제 상태를 확인하지 못했어. 잠시 후 새로고침해줘.",
-  toss_confirm_failed: "결제 승인 중에 잠시 문제가 있었어. 다시 시도해줘.",
-  verification_not_configured: "결제 확인 준비가 아직 끝나지 않았어요. 잠시 후 다시 시도해줘.",
-  not_found: "리포트를 찾을 수 없어요. 링크를 다시 확인해줘.",
+  rate_limited: "요청이 너무 잦았어요. 잠시 후 다시 시도해 주세요.",
+  bad_inputs: "입력값을 다시 확인해 주세요. 생년월일이 올바른지 봐 주세요.",
+  generation_failed: "술사가 붓을 놓쳤어요. 다시 시도하면 이어서 써 드릴게요.",
+  payment_required: "결제가 확인되지 않은 주문이에요.",
+  amount_mismatch: "결제 금액이 주문 금액과 달라요. 결제하지 않았다면 그대로 두고 문의해 주세요.",
+  toss_lookup_failed: "결제 상태를 확인하지 못했어요. 잠시 후 새로고침해 주세요.",
+  toss_confirm_failed: "결제 승인 중에 잠시 문제가 있었어요. 다시 시도해 주세요.",
+  verification_not_configured: "결제 확인 준비가 아직 끝나지 않았어요. 잠시 후 다시 시도해 주세요.",
+  not_found: "리포트를 찾을 수 없어요. 링크를 다시 확인해 주세요.",
   expired: "보관 기간이 지난 리포트예요.",
   report_not_ready: "리포트가 아직 완성되지 않았어요.",
   already_asked: "추가질문은 한 번만 할 수 있어요.",
 };
 const storeErrMsg = e =>
-  STORE_ERR_KR[e && e.code] || "잠시 연결이 매끄럽지 않았어요. 다시 시도해줘.";
+  STORE_ERR_KR[e && e.code] || "잠시 연결이 매끄럽지 않았어요. 다시 시도해 주세요.";
 
 // Read-only capability lookup. Unknown never enables payment; no persisted optimistic cache.
 async function webPayState(slug) {

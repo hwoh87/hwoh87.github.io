@@ -208,7 +208,7 @@ async function ensurePaid(data) {
     throw new Error("pay_pending");
   }
 
-  $("#genLine").textContent = "승인 결과가 도착하면 바로 이어서 써줄게.";
+  $("#genLine").textContent = "승인 결과가 도착하면 바로 이어서 써 드릴게요.";
   for (let attempt = 0; attempt < 4; attempt++) {
     if (attempt) await sleep(1500);
     try {
@@ -231,8 +231,8 @@ async function ensurePaid(data) {
     }
   }
   $("#genTitle").textContent = "결제가 확인되지 않았어요";
-  $("#genLine").innerHTML = "결제를 마쳤는데도 이 화면이 보이면 잠시 뒤 새로고침해줘 — 승인이 늦게 잡히는 경우가 있어.<br>" +
-    `계속 그러면 <a href="../legal/business/" style="text-decoration:underline">문의처</a>로 주문번호 <b>${escHtml(rid)}</b> 를 알려줘.`;
+  $("#genLine").innerHTML = "결제를 마쳤는데도 이 화면이 보이면 잠시 뒤 새로고침해 주세요. 승인이 늦게 잡히는 경우가 있어요.<br>" +
+    `계속 그러면 <a href="../legal/business/" style="text-decoration:underline">문의처</a>로 주문번호 <b>${escHtml(rid)}</b>를 알려 주세요.`;
   $("#genRetry").textContent = "결제 다시 확인하기";
   $("#genErr").style.display = "block";
   throw new Error("pay_pending");
@@ -425,8 +425,8 @@ function renderView(data) {
         <div class="rp-md qa-a">${mdToHtml(data.extra_q.answer)}</div></div>`;
     } else {
       paper += `<div class="rp-ask"><p class="t">💬 추가질문 1회</p>
-        <p class="d">리포트를 다 읽고 나서 남은 궁금증 하나 — ${escHtml(READER.name)} 술사가 본편에서 안 다룬 각도로 새로 답해줘. 기회는 한 번뿐이니 아껴 써!</p>
-        <textarea id="askInput" maxlength="500" placeholder="예) 올해 안에 승부를 봐야 할까, 내년을 기다릴까?"></textarea>
+        <p class="d">리포트를 다 읽고 나서 남은 궁금증 하나 — ${escHtml(READER.name)} 술사가 본편에서 다루지 않은 각도로 새로 답해 드려요. 기회는 한 번뿐이니 아껴 쓰세요!</p>
+        <textarea id="askInput" aria-label="술사에게 물을 추가 질문" maxlength="500" placeholder="예) 올해 안에 승부를 봐야 할까, 내년을 기다릴까?"></textarea>
         <button id="askBtn" type="button" data-cta="store-report-ask">술사에게 묻기</button></div>`;
     }
   }
@@ -472,14 +472,14 @@ function renderView(data) {
 async function onAsk() {
   if (!StoreReportGeneration.complete(DATA)) return;
   const q = $("#askInput").value.trim();
-  if (q.length < 5) { toast("질문을 조금만 더 구체적으로 적어줘"); return; }
+  if (q.length < 5) { toast("질문을 조금만 더 구체적으로 적어 주세요"); return; }
   const btn = $("#askBtn");
   btn.disabled = true; btn.textContent = READER.name + " 술사가 답을 쓰는 중…";
   try {
     const r = await storeApi({ action: "ask", rid, question: q });
     DATA.extra_q = r.extra_q;
     renderView(DATA);
-    toast("답이 도착했어요 — 아래에서 확인해줘");
+    toast("답이 도착했어요. 아래에서 확인해 주세요");
   } catch (e) {
     btn.disabled = false; btn.textContent = "술사에게 묻기";
     toast(storeErrMsg(e));
@@ -511,7 +511,7 @@ $("#pdfBtn").addEventListener("click", async () => {
     toast("PDF가 저장됐어요");
   } catch (e) {
     console.error(e);
-    toast("PDF 생성에 실패했어요 — 잠시 후 다시 시도해줘");
+    toast("PDF 생성에 실패했어요. 잠시 후 다시 시도해 주세요");
   }
   btn.disabled = false; btn.innerHTML = orig;
   pdfLoading = false;
