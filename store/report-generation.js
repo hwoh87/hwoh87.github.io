@@ -30,6 +30,11 @@
     for (const chapter of chaptersOf({...data, chapters: response.chapters || []})) if (!saved.has(chapter.idx)) saved.set(chapter.idx, chapter);
     return {...data, chapters: Array.from(saved.values()).sort((a, b) => a.idx - b.idx), one_liner: response.one_liner || data.one_liner};
   }
+  const AUTO_RETRY = 1;
+  const RETRYABLE = new Set(['generation_failed', 'internal', 'incomplete_response', 'storage_unavailable', 'http_500', 'http_502', 'http_503', 'http_504']);
+  function retryable(error) {
+    return RETRYABLE.has(error?.code) || (error instanceof TypeError && !error.code);
+  }
   async function generate(data, request, changed, activity) {
     let current = {...data, chapters: chaptersOf(data), done: false};
     const ranges = rangesOf(data), schedule = scheduleOf(data);
@@ -44,14 +49,22 @@
         while (queue.length && !failures.length) {
           const chunk = queue.shift();
           activity(chunk, 'writing');
-          try {
-            let response = await request({action: 'generate', chunk});
-            if (!Array.isArray(response.chapters)) response = await request({action: 'get'});
-            current = merge(current, response);
-            changed(current);
-            if (missing(chunk)) throw Object.assign(new Error('incomplete_response'), {code: 'incomplete_response'});
-            activity(chunk, 'done');
-          } catch (error) {activity(chunk, 'waiting'); failures.push(error);}
+          for (let attempt = 0; ; attempt++) {
+            try {
+              let response = await request({action: 'generate', chunk});
+              if (!Array.isArray(response.chapters)) response = await request({action: 'get'});
+              current = merge(current, response);
+              changed(current);
+              if (missing(chunk)) throw Object.assign(new Error('incomplete_response'), {code: 'incomplete_response'});
+              activity(chunk, 'done');
+              break;
+            } catch (error) {
+              // A temporary writing failure (model error, quality gate, network) gets one quiet retry
+              // before the reader sees a stop; payment, sale and identity errors stop at once.
+              if (attempt < AUTO_RETRY && retryable(error)) continue;
+              activity(chunk, 'waiting'); failures.push(error); break;
+            }
+          }
         }
       };
       await Promise.all(Array.from({length: Math.min(schedule.parallelism, queue.length)}, worker));
@@ -64,5 +77,5 @@
     if (!complete(current)) throw Object.assign(new Error('incomplete_response'), {code: 'incomplete_response'});
     return current;
   }
-  root.StoreReportGeneration = {chaptersOf, complete, rangesOf, scheduleOf, merge, generate};
+  root.StoreReportGeneration = {chaptersOf, complete, rangesOf, scheduleOf, merge, generate, retryable};
 })(typeof window === 'object' ? window : globalThis);

@@ -39,7 +39,7 @@
 
 <div id="toast" role="status"></div>
 
-<script src="catalog.js?v=20261103-paid1"></script>
+<script src="catalog.js?v=20261219-polite"></script>
 <script src="store-api.js?v=20261103-grand1"></script>
 <script src="grand-context.js?v=20261103-grand1"></script>
 <script src="/assets/art/ilju-index.js"></script>
@@ -74,6 +74,10 @@ if (!p) {
 const c = CATS[p.cat];
 const r = READERS[p.reader];
 const inputType = STORE_INPUT[p.slug] || "solo";
+/** 두 사람 상품의 관계 종류·호칭 — 없으면 연인 궁합(COUPLE)·'그 사람'. */
+const pairInfo = (typeof STORE_PAIR !== "undefined" && STORE_PAIR[p.slug]) || {};
+/** 19세 제한 문구 — 연애 상품만 '연애·궁합'이라 부르고, 가족·동업은 구매자 나이 기준만 밝힌다. */
+const adultNote = pairInfo.kind && pairInfo.kind !== "COUPLE" ? "두 사람 리포트는 만 19세 이상만 신청할 수 있어요" : "연애·궁합 분석은 만 19세 이상만 신청할 수 있어요";
 document.title = `주문서 · ${p.title} · 삼라만상`;
 
 const extraFields = STORE_EXTRA_FIELDS[p.slug] || [];
@@ -265,7 +269,7 @@ document.getElementById("ck").innerHTML = `
   </div>
 
   ${personForm("me", "나의 정보", "리포트의 주인공", "이름 (리포트에 불릴 이름)")}
-  ${inputType === "pair" ? personForm("pt", "그 사람의 정보", "생년월일이 꼭 필요해요", "그 사람 이름·별칭 (선택)") : ""}
+  ${inputType === "pair" ? personForm("pt", pairInfo.form || "그 사람의 정보", pairInfo.need || "생년월일이 꼭 필요해요", pairInfo.nameHint || "그 사람 이름·별칭 (선택)") : ""}
   ${inputType === "pet" ? petForm() : ""}
   ${extraForm()}
 
@@ -282,7 +286,7 @@ document.getElementById("ck").innerHTML = `
 
   <label class="ck-agree">
     <input type="checkbox" id="agree">
-    <span>이 분석은 명리 계산과 AI 술사 해석에 기반한 <b>참고용·엔터테인먼트 콘텐츠</b>임을 이해했어요. 입력한 생년월일은 리포트 생성에만 쓰여요.${inputType === "pair" || p.slug === "love-sal" ? " (연애·궁합 분석은 만 19세 이상만 신청할 수 있어요)" : ""}</span>
+    <span>이 분석은 명리 계산과 AI 술사 해석에 기반한 <b>참고용·엔터테인먼트 콘텐츠</b>임을 이해했어요. 입력한 생년월일은 리포트 생성에만 쓰여요.${inputType === "pair" || p.slug === "love-sal" ? ` (${adultNote})` : ""}</span>
   </label>
 
   <div class="ck-trust" id="trust" hidden>
@@ -326,7 +330,7 @@ function refreshReady() {
 }
 if (window.SamraBirth) {
   bfMe = SamraBirth.enhance("me", { share: true }, refreshReady);
-  if (inputType === "pair") bfPt = SamraBirth.enhance("pt", { who: "그 사람" }, refreshReady);
+  if (inputType === "pair") bfPt = SamraBirth.enhance("pt", { who: pairInfo.who || "그 사람" }, refreshReady);
 }
 $("#meName").addEventListener("input", refreshReady);
 $("#agree").addEventListener("change", refreshReady);
@@ -418,7 +422,7 @@ async function buildOrder(me, partner, pet, extra) {
     context.gunghap = JSON.parse(root.GunghapCalc.analyze(
       me.birth.y, me.birth.mo, me.birth.d, me.birth.h, me.birth.mi, me.gender,
       partner.birth.y, partner.birth.mo, partner.birth.d, partner.birth.h, partner.birth.mi, partner.gender,
-      "COUPLE", now.getFullYear()
+      pairInfo.kind || "COUPLE", now.getFullYear()
     ));
   }
   if (pet) {
@@ -485,7 +489,7 @@ $("#go").addEventListener("click", async () => {
     if (!$("#agree").checked) throw new Error("안내 사항에 동의해 주세요. 체크박스를 눌러 주세요");
     me = readPerson("me", "나의", true);
     // 앱 인계면 상대·아이·추가 입력은 받지 않는다(감춰 뒀고, 앱 주문서가 한 번 더 받는다).
-    if (inputType === "pair" && PAY_MODE !== "app") partner = readPerson("pt", "그 사람의", false);
+    if (inputType === "pair" && PAY_MODE !== "app") partner = readPerson("pt", pairInfo.who ? pairInfo.who + "의" : "그 사람의", false);
     if (inputType === "pet" && PAY_MODE !== "app") {
       const py = +$("#petYear").value;
       if (!py || py < 1985 || py > new Date().getFullYear()) throw new Error("아이가 태어난 해를 넣어줘 (예: 2019)");
@@ -504,7 +508,7 @@ $("#go").addEventListener("click", async () => {
   // 미성년 가드 — 연애·궁합 상품은 앱과 같은 기준(만 19세 미만 차단). 서버도 같은 판정을 한다.
   if ((inputType === "pair" || p.slug === "love-sal") &&
       new Date().getFullYear() - me.birth.y < 19) {
-    err("연애·궁합 분석은 만 19세 이상만 신청할 수 있어요");
+    err(adultNote);
     return;
   }
 

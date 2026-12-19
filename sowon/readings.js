@@ -109,7 +109,7 @@ export function loadReadingEngine() {
 export function loadCatalog() {
   if (typeof PRODUCT_BY_SLUG !== 'undefined') return Promise.resolve();
   if (!window.__samraCatalogReady) {
-    window.__samraCatalogReady = loadScript('/store/catalog.js?v=20261103-paid1', () => typeof PRODUCT_BY_SLUG !== 'undefined');
+    window.__samraCatalogReady = loadScript('/store/catalog.js?v=20261219-polite', () => typeof PRODUCT_BY_SLUG !== 'undefined');
     window.__samraCatalogReady.catch(() => { window.__samraCatalogReady = null; });
   }
   return window.__samraCatalogReady;

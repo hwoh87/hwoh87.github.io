@@ -46,7 +46,7 @@ function script(path, ready, repeat=false) {
   if(path==='/store/catalog.js'&&window.__samraCatalogReady)return window.__samraCatalogReady;
   if(!repeat&&loads.has(path))return loads.get(path);
   const promise=new Promise((resolve,reject)=>{
-    const node=document.createElement('script');node.src=path==='/store/catalog.js'?path+'?v=20261103-paid1':path;node.async=true;
+    const node=document.createElement('script');node.src=path==='/store/catalog.js'?path+'?v=20261219-new4':path;node.async=true;
     let settled=false;let timeout;
     const finish=error=>{if(settled)return;settled=true;clearTimeout(timeout);node.onload=null;node.onerror=null;if(error){node.remove();loads.delete(path);if(path==='/store/catalog.js')window.__samraCatalogReady=null;reject(new Error('collection_load'));}else{if(repeat)node.remove();resolve();}};
     node.onload=()=>finish(ready&&!ready());

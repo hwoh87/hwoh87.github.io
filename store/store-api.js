@@ -327,7 +327,7 @@ function sheetSinsalHtml(me) {
     <div class="sh-badge-row">${chips}</div></div>`;
 }
 
-function sheetDaewoonHtml(me) {
+function sheetDaewoonHtml(me, title) {
   const flow = me.daewoonFlow || {};
   const entries = flow.entries || [];
   if (!entries.length) return "";
@@ -342,7 +342,7 @@ function sheetDaewoonHtml(me) {
       ${tags.length ? `<p class="tag">${tags.join("·")}</p>` : `<p class="tag">&nbsp;</p>`}
     </div>`;
   }).join("");
-  return `<div class="sh-card"><p class="sh-t">대운 타임라인 <small>10년 단위 큰 흐름</small></p>
+  return `<div class="sh-card"><p class="sh-t">${escHtml(title || "대운 타임라인")} <small>10년 단위 큰 흐름</small></p>
     <div class="sh-dw">${cells}</div></div>`;
 }
 
@@ -390,6 +390,82 @@ function sheetGunghapHtml(g, nameA, nameB) {
   </div>`;
 }
 
+const TONE_GOOD = new Set(["길", "약길"]);
+const DAY_CAUTION = new Set(["沖", "刑", "破", "害", "怨嗔", "鬼門"]);
+const DAY_REL_KR = { 合: "합", 半合: "반합", 沖: "충", 刑: "형", 破: "파", 害: "해", 怨嗔: "원진", 鬼門: "귀문" };
+
+/** 두 사람 월운 나란히 — 엔진 tone 그대로. '둘 다'는 양쪽이 길·약길일 때만 표시(서버 대조표와 같은 규칙). */
+function sheetPairMonthsHtml(ctx, inputs) {
+  const a = ctx.me?.months || [], b = ctx.partner?.months || [];
+  if (!a.length || !b.length) return "";
+  const rows = a.slice(0, 12).map(m => {
+    const o = b.find(x => x.year === m.year && x.month === m.month);
+    if (!o) return "";
+    const both = TONE_GOOD.has(m.tone) && TONE_GOOD.has(o.tone);
+    return `<div class="row${both ? " both" : ""}"><span class="m">${m.year % 100}.${m.month}</span>
+      <span class="gz">${escHtml(m.ganji)}</span>
+      <span class="tn tn-${m.tone}">${m.tone}</span><span class="tn tn-${o.tone}">${o.tone}</span>
+      <span class="mk">${both ? "둘 다 순조" : ""}</span></div>`;
+  }).join("");
+  if (!rows) return "";
+  return `<div class="sh-card"><p class="sh-t">두 사람의 달별 흐름 <small>${escHtml(inputs?.name || "나")} · ${escHtml(inputs?.partner?.name || "그 사람")}</small></p>
+    <div class="sh-pm"><div class="row head"><span class="m">달</span><span class="gz">월건</span><span>${escHtml(inputs?.name || "나")}</span><span>${escHtml(inputs?.partner?.name || "그 사람")}</span><span class="mk"></span></div>${rows}</div>
+    <p class="sh-note">한쪽만 순조로운 달은 공통 추천으로 보지 않아요. 실제 일정과 두 사람의 의사가 먼저예요.</p></div>`;
+}
+
+/** 앞으로의 일진 달력 — 길흉 판정이 아니라 '합이 드는 날 / 충·형·파·원진·귀문·공망이 드는 날' 사실 표시만. */
+function sheetDaysHtml(ctx, inputs) {
+  const mine = ctx.me?.days || [];
+  if (mine.length < 7) return "";
+  const other = ctx.partner?.days || null;
+  const kind = d => {
+    if (!d) return "";
+    const types = (d.relToMyDay || []).map(r => r.type);
+    if (d.isGongmang || types.some(t => DAY_CAUTION.has(t))) return "c";
+    return types.some(t => t === "合" || t === "半合") ? "g" : "";
+  };
+  const label = d => {
+    const t = [...new Set((d.relToMyDay || []).map(r => DAY_REL_KR[r.type]).filter(Boolean))];
+    if (d.isGongmang) t.push("공망");
+    return t.join("·");
+  };
+  const days = mine.slice(0, 42);
+  const first = new Date(days[0].year, days[0].month - 1, days[0].day);
+  const pad = Array.from({ length: first.getDay() }, () => '<span class="d pad"></span>').join("");
+  const cells = days.map(d => {
+    const o = other && other.find(x => x.year === d.year && x.month === d.month && x.day === d.day);
+    const k = kind(d), ko = other ? kind(o) : "";
+    const cls = [other ? (k === "g" && ko === "g" ? "g2" : k === "g" ? "g" : "") : k === "g" ? "g" : "", k === "c" || ko === "c" ? "x" : ""].filter(Boolean).join(" ");
+    const tip = [label(d), o && label(o) ? (inputs?.partner?.name || "그 사람") + " " + label(o) : ""].filter(Boolean).join(" / ");
+    return `<span class="d ${cls}" title="${escHtml(tip)}"><b>${d.day === 1 || d === days[0] ? d.month + "/" : ""}${d.day}</b></span>`;
+  }).join("");
+  const legend = other
+    ? '<span class="lg g2">두 사람 모두 합</span><span class="lg g">나에게만 합</span><span class="lg x">어느 한쪽에 충·형·파·원진·귀문·공망</span>'
+    : '<span class="lg g">합이 드는 날</span><span class="lg x">충·형·파·원진·귀문·공망이 드는 날</span>';
+  return `<div class="sh-card"><p class="sh-t">앞으로 ${days.length}일 일진 달력 <small>일지와 그날 지지의 관계</small></p>
+    <div class="sh-cal"><span class="w">일</span><span class="w">월</span><span class="w">화</span><span class="w">수</span><span class="w">목</span><span class="w">금</span><span class="w">토</span>${pad}${cells}</div>
+    <div class="sh-cal-lg">${legend}</div>
+    <p class="sh-note">길일 판정표가 아니라 글자 관계를 표시한 달력이에요. 본문에서 고른 날과 함께 보세요.</p></div>`;
+}
+
+/** 장마다 술사가 굵게 짚은 첫 문구 — 본문에서 그대로 뽑아 요점표로 모은다(새로 쓰지 않음). */
+function reportKeyLinesHtml(chapters) {
+  const seen = new Set();
+  const plain = t => t.replace(/\*\*/g, "").replace(/\[\[([^\]]+)\]\]/g, "$1").trim();
+  const lines = (chapters || []).map(ch => {
+    // 굵은 문구가 든 문장 전체를 그대로 옮긴다(조각이 아니라 읽히는 한 문장). 같은 문구는 한 번만.
+    const sentences = String(ch.body || "").split(/\n+|(?<=[.!?。])\s+/);
+    const hit = sentences.find(t => /\*\*[^*\n]{4,}\*\*/.test(t) && !seen.has(t.match(/\*\*([^*\n]+)\*\*/)[1].trim()));
+    if (!hit) return null;
+    seen.add(hit.match(/\*\*([^*\n]+)\*\*/)[1].trim());
+    const text = plain(hit).replace(/^[-•]\s*/, "");
+    return text.length >= 12 && text.length <= 140 ? { idx: ch.idx, text } : null;
+  }).filter(Boolean);
+  if (lines.length < 3) return "";
+  return `<div class="sh-card sh-keys"><p class="sh-t">한 장에 모은 요점 <small>각 장에서 술사가 짚은 한 줄</small></p>
+    <ol>${lines.map(l => `<li value="${l.idx + 1}">${escHtml(l.text)}</li>`).join("")}</ol></div>`;
+}
+
 function sheetPetHtml(ctx) {
   if (!ctx.pet || !ctx.pet.yearGanzi) return "";
   return `<div class="sh-card"><p class="sh-t">아이의 띠</p>
@@ -427,6 +503,9 @@ function sheetVisualHtml(kind, data) {
     case "sinsal": return `<div class="sheet">${sheetSinsalHtml(me)}</div>`;
     case "months": return `<div class="sheet">${sheetMonthsHtml(me, data.context?.fixedPeriod, data.slug)}</div>`;
     case "daewoon": return `<div class="sheet">${sheetDaewoonHtml(me)}</div>`;
+    case "pairMonths": return `<div class="sheet">${sheetPairMonthsHtml(data.context, data.inputs)}</div>`;
+    case "days": return `<div class="sheet">${sheetDaysHtml(data.context, data.inputs)}</div>`;
+    case "partnerDaewoon": return `<div class="sheet">${sheetDaewoonHtml(data.context.partner, (data.inputs?.partner?.name || "그 사람") + "의 대운")}</div>`;
     default: return "";
   }
 }
@@ -435,9 +514,23 @@ function sheetVisualHtml(kind, data) {
  * 챕터 제목 키워드 → 시각 카드 앵커(각 1회) — 앱 anchorVisuals 와 같은 규칙.
  * 반환: {idx: kind}. 못 찾은 카드는 호출부가 말미 '명리 분석지'로 모은다.
  */
-function anchorSheetVisuals(chapters) {
-  const remaining = new Set(["sinsal", "daewoon", "months", "elements"]);
+/** 이 리포트에 그릴 수 있는 분석지 카드 종류(계산 자료가 있는 것만). */
+function sheetVisualKinds(data) {
+  const ctx = (data && data.context) || {};
+  const kinds = ["sinsal", "daewoon", "months", "elements"];
+  if (ctx.partner?.months?.length && ctx.me?.months?.length) kinds.push("pairMonths");
+  if (ctx.partner?.daewoonFlow?.entries?.length) kinds.push("partnerDaewoon");
+  if (ctx.me?.days?.length >= 7) kinds.push("days");
+  return kinds;
+}
+
+function anchorSheetVisuals(chapters, data) {
+  const order = data ? sheetVisualKinds(data) : ["sinsal", "daewoon", "months", "elements"];
+  const remaining = new Set(order);
   const KEYS = {
+    days: ["날", "일진", "달력", "기세"],
+    pairMonths: ["창이", "시기", "타이밍", "대운의 교차", "달별", "흐름의 교차"],
+    partnerDaewoon: ["그 사람의 지금", "그 사람 운", "대운의 교차", "함께 걷게"],
     sinsal: ["살", "귀인", "신살"],
     daewoon: ["대운", "10년", "흐를", "흐름", "갈림길", "지형"],
     months: ["개월", "월:", "달과", "달까지", "시기", "연락", "창이", "타이밍", "계절"],
@@ -447,7 +540,7 @@ function anchorSheetVisuals(chapters) {
   chapters.forEach(ch => {
     if (!remaining.size) return;
     const t = ch.title || "";
-    for (const kind of ["sinsal", "daewoon", "months", "elements"]) {
+    for (const kind of ["days", "pairMonths", "partnerDaewoon", "sinsal", "daewoon", "months", "elements"].filter(k => order.includes(k))) {
       if (remaining.has(kind) && KEYS[kind].some(k => t.includes(k))) {
         map[ch.idx] = kind;
         remaining.delete(kind);
@@ -482,6 +575,8 @@ function renderSheetHtml(data) {
     }
   }
   parts.push(sheetElementsHtml(me), sheetStrengthHtml(me), sheetGeokYongHtml(me), sheetSinsalHtml(me), sheetDaewoonHtml(me), sheetMonthsHtml(me, ctx.fixedPeriod, data.slug));
+  if (ctx.partner?.daewoonFlow) parts.push(sheetDaewoonHtml(ctx.partner, ((inputs.partner && inputs.partner.name) || "그 사람") + "의 대운"));
+  parts.push(sheetPairMonthsHtml(ctx, inputs), sheetDaysHtml(ctx, inputs));
   parts.push(sheetPetHtml(ctx));
   return `<div class="sheet">${parts.filter(Boolean).join("")}</div>`;
 }

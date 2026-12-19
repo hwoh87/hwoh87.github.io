@@ -72,10 +72,10 @@
 
 <link rel="stylesheet" href="/sowon/reading-visuals.css?v=20261101-report-visual3">
 <style>.rp-grand-data{margin:24px 0 36px;border:1px solid #d4dccd;border-radius:10px;padding:0 20px;background:#f5f6ee}.rp-grand-data>summary{min-height:52px;display:flex;align-items:center;cursor:pointer;color:#34513e;font-weight:600}.rp-grand-data h3{margin:30px 0 18px;font-size:21px}.rp-grand-data .reading-visuals{margin:15px 0 30px}</style>
-<script src="catalog.js?v=20261103-paid1"></script>
+<script src="catalog.js?v=20261219-polite"></script>
 <script src="store-api.js"></script>
 <script src="report-navigation.js?v=annual-life-v1"></script>
-<script src="report-generation.js?v=annual-life-v1"></script>
+<script src="report-generation.js?v=20261219-retry1"></script>
 <script>
 const $ = s => document.querySelector(s);
 function toast(msg) {
@@ -369,7 +369,8 @@ function renderView(data) {
   if (data.one_liner) hero += `<div class="rp-sig">${escHtml(data.one_liner)}</div>`;
   hero += `<div class="rp-chips">`;
   hero += `<span class="rp-chip">${escHtml(fmtBirth(inputs.birth))}</span>`;
-  if (inputs.partner) hero += `<span class="rp-chip">💞 ${escHtml(inputs.partner.name || "그 사람")} · ${escHtml(fmtBirth(inputs.partner.birth))}</span>`;
+  const pairInfo = (typeof STORE_PAIR !== "undefined" && PROD && STORE_PAIR[PROD.slug]) || {};
+  if (inputs.partner) hero += `<span class="rp-chip">${pairInfo.kind === "FAMILY" ? "🌱" : pairInfo.kind === "BUSINESS" ? "🤝" : "💞"} ${escHtml(inputs.partner.name || pairInfo.who || "그 사람")} · ${escHtml(fmtBirth(inputs.partner.birth))}</span>`;
   if (inputs.pet) hero += `<span class="rp-chip">🐾 ${escHtml(inputs.pet.name || "아이")} · ${inputs.pet.birthYear}년생</span>`;
   hero += `<span class="rp-chip">${data.total}장 · ${new Date(data.created_at).toLocaleDateString("ko-KR")}</span>`;
   hero += `</div>`;
@@ -381,11 +382,11 @@ function renderView(data) {
   // 0.30 으로는 금색 계열(인연·궁합 #fbbf24, 재물 #eab308)이 3.2:1 에 그친다 —
   // 0.50 이면 7색 전부 5.6:1 이상이면서 색상(hue)은 그대로 남는다.
   const chAccent = darkenHex(CAT.color, 0.50);
-  let paper = reportContentsHtml(data.chapters) + sheetOpeningHtml(data);
+  let paper = reportContentsHtml(data.chapters) + (complete ? `<div class="sheet">${reportKeyLinesHtml(data.chapters)}</div>`.replace('<div class="sheet"></div>', "") : "") + sheetOpeningHtml(data);
   if (data.slug === 'grand-report') paper += '<details class="rp-grand-data"><summary>세 체계의 계산 데이터 보기</summary><div id="grandCharts"></div></details>';
   if (!complete) paper += `<aside class="rp-progress-note" role="status"><strong>완성된 ${data.chapters.length}장을 먼저 읽어 보세요.</strong><p>전체 ${data.total}장 중 나머지는 작성 중이에요. 완성되는 장이 이곳에 이어집니다. PDF 저장과 추가질문은 전체 완성 후 이용할 수 있어요.</p></aside>`;
   if (data.context?.fixedPeriod) paper += '<p class="recovery-help">2026년 9~12월의 흐름을 다루는 리포트예요. 이미 지난달은 회고로 읽어 주세요.</p>';
-  const anchors = anchorSheetVisuals(data.chapters);
+  const anchors = anchorSheetVisuals(data.chapters, data);
   data.chapters.forEach((ch, chapterIndex) => {
     if (ch.idx > 0) paper += `<div class="rp-divider" aria-hidden="true"><span>✦</span></div>`;
     const no = String(ch.idx + 1).padStart(2, "0");
@@ -404,7 +405,7 @@ function renderView(data) {
   });
 
   // 앵커를 못 찾은 분석지 카드는 말미에 모은다(약속한 분석지 누락 방지 — 앱과 동일).
-  const leftover = ["elements", "sinsal", "months", "daewoon"]
+  const leftover = sheetVisualKinds(data)
     .filter(k => !Object.values(anchors).includes(k));
   if (complete && leftover.length) {
     paper += `<div class="rp-divider"><span>✦</span></div>
@@ -504,7 +505,7 @@ $("#pdfBtn").addEventListener("click", async () => {
   try {
     if (!window.html2canvas) await loadScript("vendor/html2canvas.min.js");
     if (!(window.jspdf && window.jspdf.jsPDF)) await loadScript("vendor/jspdf.umd.min.js");
-    if (!window.buildStoreReportPdf) await loadScript("report-pdf.js?v=20261103-paid2");
+    if (!window.buildStoreReportPdf) await loadScript("report-pdf.js?v=20261219-decode1");
     await window.buildStoreReportPdf(DATA, PROD, READER, CAT, pct => {
       btn.textContent = "책자를 만드는 중… " + pct + "%";
     });

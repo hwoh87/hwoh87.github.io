@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 개인 초대 링크 — 색인하지 않는다. -->
+  <meta name="robots" content="noindex,nofollow" />
+  <title>친구 초대 · AI 사주 질문 3회 | 삼라만상</title>
+
+  <!-- 카톡/메신저 미리보기 (개별 초대 OG 는 정적 호스팅 한계 — 공통 문구) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="삼라만상" />
+  <meta property="og:title" content="삼라만상에 초대받았어요 | 둘 다 AI 사주 질문 3회" />
+  <meta property="og:description" content="이 링크로 앱을 시작하면 초대한 친구와 나, 둘 다 AI 사주 질문 3회를 받아요." />
+  <meta property="og:image" content="https://samra.cc/og-share.png" />
+  <meta property="og:url" content="https://samra.cc/i/" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #0A0820; color: #EDEBF5;
+      font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+    .wrap { max-width: 460px; margin: 0 auto; padding: 40px 22px 60px; }
+    .brand { text-align: center; font-size: 12px; letter-spacing: 0.16em; color: #C9B2FF; font-weight: 700; }
+    .center { text-align: center; padding: 22px 0 0; }
+    .center h1 { font-size: 21px; font-weight: 800; margin: 16px 0 8px; line-height: 1.45; }
+    .center h1 .accent { color: #C9B2FF; }
+    .center p { font-size: 14px; line-height: 1.75; color: #B8B2D6; margin: 0 auto; max-width: 320px; }
+    .num { font-size: 44px; font-weight: 800; color: #EDEBF5; margin-top: 18px; }
+    .num small { display: block; font-size: 12px; font-weight: 600; color: #B8B2D6; letter-spacing: 0.08em; }
+    .card {
+      margin-top: 22px; background: rgba(124, 92, 255, 0.08); border: 1px solid rgba(124, 92, 255, 0.28);
+      border-radius: 18px; padding: 18px 16px; text-align: left;
+    }
+    .card ol { margin: 0; padding-left: 20px; }
+    .card li { font-size: 13.5px; line-height: 1.85; color: #D6D1EA; }
+    a.cta {
+      display: inline-block; margin-top: 24px; padding: 15px 32px; border-radius: 999px;
+      background: #7C5CFF; color: #fff; font-weight: 700; text-decoration: none; font-size: 15.5px;
+    }
+    .note { font-size: 11.5px; color: #8A83AD; line-height: 1.7; margin-top: 18px; }
+    .hide { display: none; }
+  </style>
+<script src="/assets/track.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">삼라만상 · 친구 초대</div>
+
+    <div id="vLoading" class="center"><p>초대장을 확인하는 중…</p></div>
+
+    <div id="vInvite" class="center hide">
+      <!-- 주격 조사는 span 안에 — "님"은 받침이라 "이", 기본값 "친구"는 "가". -->
+      <h1><span class="accent" id="inviterName">친구가</span><br/>삼라만상에 초대했어요</h1>
+      <div class="num"><small>두 사람 모두</small>AI 사주 질문 3회</div>
+      <div class="card">
+        <ol>
+          <li>아래 버튼으로 앱을 설치해요</li>
+          <li>앱을 처음 열면 초대 혜택이 자동으로 열려요</li>
+          <li>나도, 초대한 친구도 AI 질문 3회를 받아요</li>
+        </ol>
+      </div>
+      <a class="cta" id="ctaInvite" href="#">앱 받고 혜택 열기</a>
+      <div class="note">처음 시작하고 7일 안에 받을 수 있어요. 이미 앱이 있다면 이 링크를 누르면 앱에서 바로 열려요.<br/>사주·자미두수·별자리 기본 풀이는 언제나 무료예요.</div>
+    </div>
+
+    <div id="vInvalid" class="center hide">
+      <h1>초대장을 찾을 수 없어요</h1>
+      <p>링크가 잘렸거나 잘못됐어요. 보내 준 분께 링크를 다시 받아 보세요.</p>
+      <a class="cta" id="ctaInvalid" href="#">내 사주 무료로 보기</a>
+    </div>
+  </div>
+
+  <script>
+    const API = "https://sidxbzpbesbaiokxrqsf.supabase.co/functions/v1/friend-invite";
+    const PKG = "com.samramanshang.manseryeok";
+    const code = (new URLSearchParams(location.search).get("code") || "").trim();
+    // 설치 후 첫 실행에서 InstallReferrerHandler 가 읽어 수령 화면으로 보낸다(payload 규약: i_<code>, '=' 금지).
+    const store = (ref) =>
+      `https://play.google.com/store/apps/details?id=${PKG}&referrer=${encodeURIComponent(ref)}`;
+    const $ = (s) => document.getElementById(s);
+    const show = (v) => ["vLoading", "vInvite", "vInvalid"].forEach((x) => $(x).classList.toggle("hide", x !== v));
+
+    $("ctaInvalid").href = store("s_daily");
+
+    (async () => {
+      if (!/^[0-9a-f]{12}$/.test(code)) return show("vInvalid");
+      $("ctaInvite").href = store(`i_${code}`);
+      try {
+        const r = await fetch(`${API}?code=${code}`);
+        const j = await r.json();
+        if (r.status === 404 && j && j.error === "not_found") return show("vInvalid");
+        if (r.ok && j && j.inviter_name) $("inviterName").textContent = `${j.inviter_name}님이`;
+      } catch (e) {
+        // 조회 실패 — 그래도 스토어로는 보낸다(코드는 referrer 에 실려 앱에서 다시 확인된다).
+      }
+      show("vInvite");
+    })();
+  </script>
+</body>
+</html>

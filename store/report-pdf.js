@@ -161,6 +161,10 @@
             `<span class="no">${String(ch.idx + 1).padStart(2, "0")}</span><span class="tt">${escHtml(ch.title)}</span>`));
         });
         place(toc);
+        // 차례 아래 빈 지면에 장별 요점(본문에서 그대로 뽑은 굵은 문구)을 둔다.
+        // store-api.js 가 옛 캐시로 남아 함수가 없을 수도 있다 — 그때는 카드만 건너뛴다(PDF 자체는 만든다).
+        const keys = typeof reportKeyLinesHtml === "function" ? reportKeyLinesHtml(data.chapters) : "";
+        if (keys) { const tmp = document.createElement("div"); tmp.innerHTML = keys; placeSheetCard(tmp.firstElementChild); }
       }
 
       // ── 4) 챕터 — 흐름 조판(남은 공간이 모자랄 때만 새 페이지) ─
@@ -210,7 +214,9 @@
       onPct && onPct(8);
       // 커버 아트 등 이미지 로드 대기
       await within(Promise.all(Array.from(stage.querySelectorAll("img")).map(img =>
-        img.complete ? Promise.resolve() : new Promise(res => { img.onload = img.onerror = res; })
+        (img.complete ? Promise.resolve() : new Promise(res => { img.onload = img.onerror = res; }))
+          // SVG 표지는 로드 직후 아직 디코드 전이면 캡처에서 비어 나올 수 있다.
+          .then(() => img.decode ? img.decode().catch(() => {}) : undefined)
       )),6000);
 
       // ── 렌더 → PDF ───────────────────────────────────────────

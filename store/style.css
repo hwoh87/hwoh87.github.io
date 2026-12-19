@@ -874,6 +874,32 @@ body.report-page { background: #08070c; }
 .sh-mo .tn { margin-top: 3px; font-size: 9px; font-weight: 700; }
 .tn-길 { color: #3f7154; } .tn-약길 { color: #4f765e; } .tn-중립 { color: #6f6759; }
 .tn-약흉 { color: #8d663e; } .tn-흉 { color: #9c5d58; }
+/* 두 사람 달별 흐름 · 일진 달력 · 장별 요점 — html2canvas(PDF)가 그릴 수 있는 평면 스타일만 */
+.sh-pm .row { display: grid; grid-template-columns: 44px 48px 1fr 1fr 64px; align-items: center; gap: 6px; padding: 5px 4px; border-bottom: 1px solid #efe8da; font-size: 11.5px; }
+.sh-pm .row.head { font-size: 10px; font-weight: 700; color: #746d5f; border-bottom-color: #e5dcc8; }
+.sh-pm .row.both { background: #f1f6f2; border-radius: 8px; }
+.sh-pm .m { font-weight: 700; color: #55503f; }
+.sh-pm .gz { font-family: "Noto Serif KR", serif; color: #241c3f; }
+.sh-pm .tn { font-weight: 700; }
+.sh-pm .mk { font-size: 10px; font-weight: 800; color: #3f7154; text-align: right; }
+.sh-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.sh-cal .w { text-align: center; font-size: 9.5px; font-weight: 700; color: #746d5f; }
+.sh-cal .d { text-align: center; padding: 6px 0; border-radius: 8px; background: #f7f3ea; border: 1px solid #ece4d3; font-size: 10.5px; color: #55503f; }
+.sh-cal .d b { font-weight: 600; }
+.sh-cal .d.pad { background: none; border-color: transparent; }
+.sh-cal .d.g { background: #eef5f0; border-color: #b9d4c2; color: #2f5d43; }
+.sh-cal .d.g2 { background: #3f7154; border-color: #3f7154; color: #fff; }
+.sh-cal .d { position: relative; }
+.sh-cal .d.x::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #b0645d; }
+.sh-cal .d.g2.x::after { background: #fff; }
+.sh-cal-lg { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 10.5px; color: #55503f; }
+.sh-cal-lg .lg::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid #ece4d3; }
+.sh-cal-lg .lg.g::before { background: #eef5f0; border-color: #b9d4c2; }
+.sh-cal-lg .lg.g2::before { background: #3f7154; border-color: #3f7154; }
+.sh-cal-lg .lg.x::before { width: 5px; height: 5px; border-radius: 50%; background: #b0645d; border: 0; vertical-align: 1px; }
+.sh-keys ol { margin: 0; padding-left: 22px; display: grid; gap: 7px; }
+.sh-keys li { font-size: 13px; line-height: 1.55; color: #2c2540; }
+.sh-keys li::marker { font-weight: 800; color: #7557d1; font-size: 11px; }
 .sh-score { display: flex; gap: 16px; align-items: center; }
 .sh-ring {
   width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0; position: relative;
@@ -905,6 +931,7 @@ body.report-page { background: #08070c; }
 .pdf-cover-title {
   font-family: "MaruBuri", "Noto Serif KR", serif; font-weight: 600; text-align: center;
   font-size: 40px; line-height: 1.35; color: #f4f1ff; margin-top: 18px; letter-spacing: -0.01em;
+  word-break: keep-all; overflow-wrap: break-word; text-wrap: balance;
 }
 .pdf-cover-for { text-align: center; margin-top: 16px; font-size: 16px; color: #b7aed6; }
 .pdf-cover-for b { color: #e9d5ff; }
