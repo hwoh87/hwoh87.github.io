@@ -391,7 +391,6 @@ function sheetGunghapHtml(g, nameA, nameB) {
 }
 
 const TONE_GOOD = new Set(["길", "약길"]);
-const DAY_CAUTION = new Set(["沖", "刑", "破", "害", "怨嗔", "鬼門"]);
 const DAY_REL_KR = { 合: "합", 半合: "반합", 沖: "충", 刑: "형", 破: "파", 害: "해", 怨嗔: "원진", 鬼門: "귀문" };
 
 /** 두 사람 월운 나란히 — 엔진 tone 그대로. '둘 다'는 양쪽이 길·약길일 때만 표시(서버 대조표와 같은 규칙). */
@@ -413,17 +412,29 @@ function sheetPairMonthsHtml(ctx, inputs) {
     <p class="sh-note">한쪽만 순조로운 달은 공통 추천으로 보지 않아요. 실제 일정과 두 사람의 의사가 먼저예요.</p></div>`;
 }
 
-/** 앞으로의 일진 달력 — 길흉 판정이 아니라 '합이 드는 날 / 충·형·파·원진·귀문·공망이 드는 날' 사실 표시만. */
+/**
+ * 일진 한 칸 표시 — 앱 sheetDayMark 와 같은 규칙: "k"=충, "c"=형, "g"=합, ""=없음.
+ * 파·해·원진·귀문·공망은 이름(title)으로만 남기고 테두리는 치지 않는다(다 치면 달력 대부분이 붉어진다).
+ */
+function sheetDayKind(d) {
+  if (!d) return "";
+  const types = (d.relToMyDay || []).map(r => r.type);
+  if (types.includes("沖")) return "k";
+  if (types.includes("刑")) return "c";
+  return types.some(t => t === "合" || t === "半合") ? "g" : "";
+}
+
+/** 붉은 테두리 — 앱 sheetDayCaution 과 같은 규칙. 한 사람: 충·형 / 두 사람: 한쪽 충, 또는 둘 다 충·형. */
+function sheetDayCaution(k, ko, pair) {
+  const strong = x => x === "k" || x === "c";
+  return pair ? (k === "k" || ko === "k" || (strong(k) && strong(ko))) : strong(k);
+}
+
+/** 앞으로의 일진 달력 — 길흉 판정이 아니라 '합이 드는 날 / 충·형이 드는 날' 사실 표시만. */
 function sheetDaysHtml(ctx, inputs) {
   const mine = ctx.me?.days || [];
   if (mine.length < 7) return "";
   const other = ctx.partner?.days || null;
-  const kind = d => {
-    if (!d) return "";
-    const types = (d.relToMyDay || []).map(r => r.type);
-    if (d.isGongmang || types.some(t => DAY_CAUTION.has(t))) return "c";
-    return types.some(t => t === "合" || t === "半合") ? "g" : "";
-  };
   const label = d => {
     const t = [...new Set((d.relToMyDay || []).map(r => DAY_REL_KR[r.type]).filter(Boolean))];
     if (d.isGongmang) t.push("공망");
@@ -434,14 +445,14 @@ function sheetDaysHtml(ctx, inputs) {
   const pad = Array.from({ length: first.getDay() }, () => '<span class="d pad"></span>').join("");
   const cells = days.map(d => {
     const o = other && other.find(x => x.year === d.year && x.month === d.month && x.day === d.day);
-    const k = kind(d), ko = other ? kind(o) : "";
-    const cls = [other ? (k === "g" && ko === "g" ? "g2" : k === "g" ? "g" : "") : k === "g" ? "g" : "", k === "c" || ko === "c" ? "x" : ""].filter(Boolean).join(" ");
+    const k = sheetDayKind(d), ko = other ? sheetDayKind(o) : "";
+    const cls = [other ? (k === "g" && ko === "g" ? "g2" : k === "g" ? "g" : "") : k === "g" ? "g" : "", sheetDayCaution(k, ko, !!other) ? "x" : ""].filter(Boolean).join(" ");
     const tip = [label(d), o && label(o) ? (inputs?.partner?.name || "그 사람") + " " + label(o) : ""].filter(Boolean).join(" / ");
     return `<span class="d ${cls}" title="${escHtml(tip)}"><b>${d.day === 1 || d === days[0] ? d.month + "/" : ""}${d.day}</b></span>`;
   }).join("");
   const legend = other
-    ? '<span class="lg g2">두 사람 모두 합</span><span class="lg g">나에게만 합</span><span class="lg x">어느 한쪽에 충·형·파·원진·귀문·공망</span>'
-    : '<span class="lg g">합이 드는 날</span><span class="lg x">충·형·파·원진·귀문·공망이 드는 날</span>';
+    ? '<span class="lg g2">두 사람 모두 합</span><span class="lg g">나에게만 합</span><span class="lg x">한쪽에 충이 들거나 두 사람 모두 충·형이 드는 날</span>'
+    : '<span class="lg g">합이 드는 날</span><span class="lg x">충·형이 드는 날</span>';
   return `<div class="sh-card"><p class="sh-t">앞으로 ${days.length}일 일진 달력 <small>일지와 그날 지지의 관계</small></p>
     <div class="sh-cal"><span class="w">일</span><span class="w">월</span><span class="w">화</span><span class="w">수</span><span class="w">목</span><span class="w">금</span><span class="w">토</span>${pad}${cells}</div>
     <div class="sh-cal-lg">${legend}</div>
