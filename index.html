@@ -37,8 +37,11 @@
 <link rel="stylesheet" href="/store/premium.css">
 <link rel="stylesheet" href="/assets/samra-bridge.css?v=20261216-violet">
 <link rel="stylesheet" href="/assets/site-nav.css">
+<!-- 키보드 사용자가 상단 메뉴 6개를 건너뛰고 본문으로 가는 링크. 평소엔 숨기고 Tab 으로 닿을 때만 보인다(2026-12-21). -->
+<style>.skip-link{position:fixed;z-index:50;top:-80px;left:16px;padding:12px 18px;border-radius:8px;background:#ededed;color:#0c0c14;font-weight:700}.skip-link:focus{top:12px}#main:focus{outline:none}</style>
 </head>
 <body>
+<a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-head">
   <nav>
@@ -54,7 +57,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <!-- 리포트 탐색을 먼저 제공하고 무료 명식은 아래 보조 영역에서 유지한다. -->
   <div class="hero-band">
   <div class="hero-sky" aria-hidden="true"><span class="neb"></span><span class="stars"></span></div>
