@@ -538,10 +538,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .sj-input, .sj-select {
   width: 100%; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px; padding: 12px 16px; font-size: 14px; color: #fff; font-family: inherit;
-  transition: border-color 0.15s; -moz-appearance: textfield;
+  transition: border-color 0.15s, box-shadow 0.15s; -moz-appearance: textfield;
 }
 .sj-input::-webkit-outer-spin-button, .sj-input::-webkit-inner-spin-button { -webkit-appearance: none; }
-.sj-input:focus, .sj-select:focus { outline: none; border-color: rgba(139, 92, 246, 0.7); }
+/* 키보드로 칸을 옮길 때 지금 칸이 보이게 — 1px 테두리 색만으로는 바탕 대비 2.8:1 이라 잘 안 보였다(2026-12-22). 자료실 검색칸(.cfind)과 같은 링. */
+.sj-input:focus, .sj-select:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35); }
 .sj-input::placeholder { color: rgba(255, 255, 255, 0.5); }
 .sj-select { appearance: none; -webkit-appearance: none; }
 .sj-unit { position: relative; flex: 1; }
@@ -758,7 +759,7 @@ body.report-page { background: #08070c; }
   border: 1px solid #d8cfc0; background: #faf7f0; min-height: 76px;
   font: inherit; font-size: 14px; color: #33302b;
 }
-.rp-ask textarea:focus { outline: none; border-color: #8a76d8; }
+.rp-ask textarea:focus { outline: none; border-color: #7557d1; box-shadow: 0 0 0 3px rgba(117, 87, 209, 0.22); }
 .rp-ask button {
   margin-top: 10px; padding: 11px 18px; border-radius: 11px;
   background: #6742c9; color: #fff; font-size: 13.5px; font-weight: 700;
