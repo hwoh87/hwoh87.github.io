@@ -50,8 +50,8 @@
   </div>
 </div>
 
-<!-- 완성된 리포트 -->
-<div id="view" style="display:none">
+<!-- 완성된 리포트 — 본문 영역(main). 제목은 rp-title(h1), 장 제목은 h2(2026-12-22). -->
+<main id="view" style="display:none">
   <div class="rp-hero">
     <div class="stars" id="stars"></div>
     <div class="rp-hero-in" id="heroIn"></div>
@@ -66,7 +66,7 @@
       <button class="pdf" id="pdfBtn" type="button" data-cta="store-report-pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span id="pdfLabel">PDF로 소장하기</span></button>
     </div>
   </div>
-</div>
+</main>
 
 <div id="toast" role="status"></div>
 
@@ -365,7 +365,7 @@ function renderView(data) {
   let hero = `<span class="rp-ovl">${CAT.emoji} ${escHtml(CAT.label)} · 나만의 사주 리포트</span>`;
   hero += `<div class="rp-orb"><img src="art/readers/${PROD.reader}.webp" alt="${READER.name}"></div>`;
   hero += `<div class="rp-brand">삼라만상 · ${READER.emoji} ${escHtml(READER.name)} 술사</div>`;
-  hero += `<div class="rp-title"><span class="nm">${escHtml(name)}</span>님의<br>${escHtml(PROD.title)}</div>`;
+  hero += `<h1 class="rp-title"><span class="nm">${escHtml(name)}</span>님의<br>${escHtml(PROD.title)}</h1>`;
   if (data.one_liner) hero += `<div class="rp-sig">${escHtml(data.one_liner)}</div>`;
   hero += `<div class="rp-chips">`;
   hero += `<span class="rp-chip">${escHtml(fmtBirth(inputs.birth))}</span>`;
