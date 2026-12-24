@@ -760,6 +760,11 @@ body.report-page { background: #08070c; }
   font: inherit; font-size: 14px; color: #33302b;
 }
 .rp-ask textarea:focus { outline: none; border-color: #7557d1; box-shadow: 0 0 0 3px rgba(117, 87, 209, 0.22); }
+/* 아이폰 사파리는 16px보다 작은 입력칸을 누르면 화면을 확대해, 생년월일·주문서·추가질문을 적는 동안 화면이 커졌다가 돌아오지 않는다.
+   휴대폰 폭에서만 16px로 맞춘다(데스크톱 모양은 그대로, 2026-12-24). */
+@media (max-width: 640px) {
+  .sj-input, .sj-select, .rp-ask textarea { font-size: 16px; }
+}
 .rp-ask button {
   margin-top: 10px; padding: 11px 18px; border-radius: 11px;
   background: #6742c9; color: #fff; font-size: 13.5px; font-weight: 700;
