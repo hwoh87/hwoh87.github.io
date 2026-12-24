@@ -32,7 +32,7 @@
   byId('priceNow').textContent = won(Math.min(PRICING.solo,PRICING.pair,PRICING.pet,PRICING.entry||Infinity))+'부터';
   byId('productCount').textContent = PRODUCTS.filter(p=>storeAvailable(p)).length;
   byId('featured').innerHTML = FEATURED.filter(p=>storeAvailable(p)).slice(0,3).map(card).join('');
-  byId('readersRail').innerHTML = Object.entries(READERS).map(([id,r])=>`<div class="reader-card"><div class="ph"><img src="/store/art/readers/${id}.webp" alt="" loading="lazy"></div><div class="txt"><div class="role">${esc(r.title)}</div><h4>${esc(r.name)}</h4><p>${esc(r.tag)}</p></div></div>`).join('');
+  byId('readersRail').innerHTML = Object.entries(READERS).map(([id,r])=>`<div class="reader-card"><div class="ph"><img src="/store/art/readers/${id}.webp" alt="" loading="lazy"></div><div class="txt"><div class="role">${esc(r.title)}</div><h3>${esc(r.name)}</h3><p>${esc(r.tag)}</p></div></div>`).join('');
   byId('shopSearch').addEventListener('input',render); byId('shopSort').addEventListener('change',render);
   renderChips(); render();
   // rem-based media query follows browser font settings; OS text enlargement also changes the probe.
