@@ -145,3 +145,5 @@ body.leisure-quiet :is(.nearby-card,.travel-status,.place-caption,.interior-stat
   .ilju-interior .interior-mural-caption>span { font-size:10px; }
   .ilju-interior .interior-mural-caption h2 { font-size:13px; margin:4px 0 0; line-height:1.5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 }
+/* 아이폰은 16px보다 작은 입력칸을 누르면 화면을 확대한다 — 휴대폰 폭에서만 16px(2026-12-26). */
+@media(max-width:760px){.room-invite-link input{font-size:16px}}

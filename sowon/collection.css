@@ -8,3 +8,5 @@
 @media(max-width:760px){.sc-free-start{padding:20px 18px}.sc-free-start h3{font-size:22px}.sc-free-start .sc-outline-button{width:100%;font-size:15px}.sc-product{padding:19px 16px;gap:15px}.sc-cover{width:73px;height:97px}.sc-product h3,.sc-resource h3{font-size:16px}.sc-product-summary{font-size:14px}.sc-reader-detail h3{font-size:24px}.sc-reader-detail-top p:not(.sc-kicker){font-size:14px}.sc-search input,.sc-select select{font-size:16px}.sc-library-actions .sc-button{font-size:14px}.sc-library-actions .sc-link{font-size:13px}.sc-purchase-guide{font-size:13px}.sc-finder .finder-result{gap:13px}.sc-finder .finder-result>img{width:70px;height:94px}.sc-finder .finder-result h3{font-size:17px}}
 @media(max-width:350px){.sc-product{flex-direction:column}.sc-product>.sc-cover{width:68px;height:90px}.sc-free-start{padding:18px 15px}.sc-free-start h3{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.sc-root *{scroll-behavior:auto!important;transition:none!important}}
+/* 아이폰은 16px보다 작은 입력칸을 누르면 화면을 확대한다 — 휴대폰 폭에서만 16px(2026-12-26). */
+@media(max-width:760px){.sc-product-input{font-size:16px}}

@@ -24,3 +24,5 @@
 @media(max-width:600px){.ilju-rooms-header{padding:17px 19px}.ilju-rooms-body{padding:18px}.ilju-room-personal{padding:16px;gap:12px}.ilju-room-personal>button{width:auto}.ilju-rooms-intro br{display:none}.ilju-room-tools{margin-top:15px}.ilju-room-results{font-size:12px}}
 .ilju-room-grid:has(>.ilju-room-card:only-child){grid-template-columns:minmax(0,1fr)}
 .ilju-room-grid>.ilju-room-card:only-child{min-height:150px}
+/* 아이폰은 16px보다 작은 입력칸을 누르면 화면을 확대한다 — 휴대폰 폭에서만 16px(2026-12-26). */
+@media(max-width:760px){.ilju-room-tools input{font-size:16px}}
